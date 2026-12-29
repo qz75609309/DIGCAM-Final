@@ -1,0 +1,2 @@
+{"nzadd", 64, INSN_CLASS_I, "d,s,t",
+MATCH_NZADD, MASK_NZADD, match_opcode, 0 },

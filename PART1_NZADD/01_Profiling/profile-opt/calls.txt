@@ -1,0 +1,194 @@
+		     Call graph (explanation follows)
+
+
+granularity: each sample hit covers 2 byte(s) for 14.29% of 0.07 seconds
+
+index % time    self  children    called     name
+                0.00    0.05       1/1           __libc_start_call_main [2]
+[1]     71.4    0.00    0.05       1         main [1]
+                0.00    0.03       1/1           CntrlCompressImage [5]
+                0.01    0.00       1/1           CntrlSendImage [9]
+                0.00    0.01       1/1           CntrlCaputreImage [8]
+                0.00    0.00       1/1           UatInitialize [23]
+                0.00    0.00       1/1           CntrlInitialize [21]
+                0.00    0.00       1/1           CodecInitialize [22]
+                0.00    0.00       1/1           CcdppInitialize [20]
+                0.00    0.00       1/1           CcdInitialize [19]
+-----------------------------------------------
+                                                 <spontaneous>
+[2]     71.4    0.00    0.05                 __libc_start_call_main [2]
+                0.00    0.05       1/1           main [1]
+-----------------------------------------------
+                0.01    0.02    8192/8192        CodecDoFdct [4]
+[3]     42.9    0.01    0.02    8192         F [3]
+                0.02    0.00  589824/589824      Y [6]
+                0.00    0.00   16384/16384       C [12]
+-----------------------------------------------
+                0.00    0.03     128/128         CntrlCompressImage [5]
+[4]     42.9    0.00    0.03     128         CodecDoFdct [4]
+                0.01    0.02    8192/8192        F [3]
+-----------------------------------------------
+                0.00    0.03       1/1           main [1]
+[5]     42.9    0.00    0.03       1         CntrlCompressImage [5]
+                0.00    0.03     128/128         CodecDoFdct [4]
+                0.00    0.00    8192/8192        CodecPushPixel [17]
+                0.00    0.00    8192/8192        CodecPopPixel [16]
+-----------------------------------------------
+                0.02    0.00  589824/589824      F [3]
+[6]     28.6    0.02    0.00  589824         Y [6]
+-----------------------------------------------
+                0.01    0.00       1/1           CntrlCaputreImage [8]
+[7]     14.3    0.01    0.00       1         CcdppCapture [7]
+                0.00    0.00    8320/8320        CcdPopPixel [14]
+                0.00    0.00       1/1           CcdCapture [18]
+-----------------------------------------------
+                0.00    0.01       1/1           main [1]
+[8]     14.3    0.00    0.01       1         CntrlCaputreImage [8]
+                0.01    0.00       1/1           CcdppCapture [7]
+                0.00    0.00    8192/8192        CcdppPopPixel [15]
+-----------------------------------------------
+                0.01    0.00       1/1           main [1]
+[9]     14.3    0.01    0.00       1         CntrlSendImage [9]
+                0.00    0.00   16384/16384       UatSend [13]
+-----------------------------------------------
+                                                 <spontaneous>
+[10]    14.3    0.01    0.00                 __libc_strchr_ifunc [10]
+-----------------------------------------------
+                                                 <spontaneous>
+[11]    14.3    0.01    0.00                 __printf_buffer_to_file_init [11]
+-----------------------------------------------
+                0.00    0.00   16384/16384       F [3]
+[12]     0.0    0.00    0.00   16384         C [12]
+-----------------------------------------------
+                0.00    0.00   16384/16384       CntrlSendImage [9]
+[13]     0.0    0.00    0.00   16384         UatSend [13]
+-----------------------------------------------
+                0.00    0.00    8320/8320        CcdppCapture [7]
+[14]     0.0    0.00    0.00    8320         CcdPopPixel [14]
+-----------------------------------------------
+                0.00    0.00    8192/8192        CntrlCaputreImage [8]
+[15]     0.0    0.00    0.00    8192         CcdppPopPixel [15]
+-----------------------------------------------
+                0.00    0.00    8192/8192        CntrlCompressImage [5]
+[16]     0.0    0.00    0.00    8192         CodecPopPixel [16]
+-----------------------------------------------
+                0.00    0.00    8192/8192        CntrlCompressImage [5]
+[17]     0.0    0.00    0.00    8192         CodecPushPixel [17]
+-----------------------------------------------
+                0.00    0.00       1/1           CcdppCapture [7]
+[18]     0.0    0.00    0.00       1         CcdCapture [18]
+-----------------------------------------------
+                0.00    0.00       1/1           main [1]
+[19]     0.0    0.00    0.00       1         CcdInitialize [19]
+-----------------------------------------------
+                0.00    0.00       1/1           main [1]
+[20]     0.0    0.00    0.00       1         CcdppInitialize [20]
+-----------------------------------------------
+                0.00    0.00       1/1           main [1]
+[21]     0.0    0.00    0.00       1         CntrlInitialize [21]
+-----------------------------------------------
+                0.00    0.00       1/1           main [1]
+[22]     0.0    0.00    0.00       1         CodecInitialize [22]
+-----------------------------------------------
+                0.00    0.00       1/1           main [1]
+[23]     0.0    0.00    0.00       1         UatInitialize [23]
+-----------------------------------------------
+
+ This table describes the call tree of the program, and was sorted by
+ the total amount of time spent in each function and its children.
+
+ Each entry in this table consists of several lines.  The line with the
+ index number at the left hand margin lists the current function.
+ The lines above it list the functions that called this function,
+ and the lines below it list the functions this one called.
+ This line lists:
+     index	A unique number given to each element of the table.
+		Index numbers are sorted numerically.
+		The index number is printed next to every function name so
+		it is easier to look up where the function is in the table.
+
+     % time	This is the percentage of the `total' time that was spent
+		in this function and its children.  Note that due to
+		different viewpoints, functions excluded by options, etc,
+		these numbers will NOT add up to 100%.
+
+     self	This is the total amount of time spent in this function.
+
+     children	This is the total amount of time propagated into this
+		function by its children.
+
+     called	This is the number of times the function was called.
+		If the function called itself recursively, the number
+		only includes non-recursive calls, and is followed by
+		a `+' and the number of recursive calls.
+
+     name	The name of the current function.  The index number is
+		printed after it.  If the function is a member of a
+		cycle, the cycle number is printed between the
+		function's name and the index number.
+
+
+ For the function's parents, the fields have the following meanings:
+
+     self	This is the amount of time that was propagated directly
+		from the function into this parent.
+
+     children	This is the amount of time that was propagated from
+		the function's children into this parent.
+
+     called	This is the number of times this parent called the
+		function `/' the total number of times the function
+		was called.  Recursive calls to the function are not
+		included in the number after the `/'.
+
+     name	This is the name of the parent.  The parent's index
+		number is printed after it.  If the parent is a
+		member of a cycle, the cycle number is printed between
+		the name and the index number.
+
+ If the parents of the function cannot be determined, the word
+ `<spontaneous>' is printed in the `name' field, and all the other
+ fields are blank.
+
+ For the function's children, the fields have the following meanings:
+
+     self	This is the amount of time that was propagated directly
+		from the child into the function.
+
+     children	This is the amount of time that was propagated from the
+		child's children to the function.
+
+     called	This is the number of times the function called
+		this child `/' the total number of times the child
+		was called.  Recursive calls by the child are not
+		listed in the number after the `/'.
+
+     name	This is the name of the child.  The child's index
+		number is printed after it.  If the child is a
+		member of a cycle, the cycle number is printed
+		between the name and the index number.
+
+ If there are any cycles (circles) in the call graph, there is an
+ entry for the cycle-as-a-whole.  This entry shows who called the
+ cycle (as parents) and the members of the cycle (as children.)
+ The `+' recursive calls entry shows the number of function calls that
+ were internal to the cycle, and the calls entry for each member shows,
+ for that member, how many times it was called from other members of
+ the cycle.
+
+Copyright (C) 2012-2026 Free Software Foundation, Inc.
+
+Copying and distribution of this file, with or without modification,
+are permitted in any medium without royalty provided the copyright
+notice and this notice are preserved.
+
+Index by function name
+
+  [12] C (codec-opt.c)         [5] CntrlCompressImage     [23] UatInitialize
+  [18] CcdCapture             [21] CntrlInitialize        [13] UatSend
+  [19] CcdInitialize           [9] CntrlSendImage          [6] Y (codec-opt.c)
+  [14] CcdPopPixel             [4] CodecDoFdct            [10] __libc_strchr_ifunc
+   [7] CcdppCapture           [22] CodecInitialize        [11] __printf_buffer_to_file_init
+  [20] CcdppInitialize        [16] CodecPopPixel           [1] main
+  [15] CcdppPopPixel          [17] CodecPushPixel
+   [8] CntrlCaputreImage       [3] F (codec-opt.c)

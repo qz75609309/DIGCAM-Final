@@ -1,0 +1,1515 @@
+[0/1] Regenerating build files
+The Meson build system
+Version: 1.12.0
+Source dir: /home/riscv/riscv-lab/src/qemu
+Build dir: /home/riscv/riscv-lab/build/qemu
+Build type: native build
+Project name: qemu
+Project version: 11.1.50
+C compiler for the host machine: /usr/bin/gcc -m64 (gcc 13.3.0 "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0")
+C linker for the host machine: /usr/bin/gcc -m64 ld.bfd 2.42
+Host machine cpu family: x86_64
+Host machine cpu: x86_64
+Program scripts/symlink-install-tree.py found: YES (/home/riscv/riscv-lab/build/qemu/pyvenv/bin/python3 /home/riscv/riscv-lab/src/qemu/scripts/symlink-install-tree.py)
+Program sh found: YES (/usr/bin/sh)
+Program python3 found: YES (/home/riscv/riscv-lab/build/qemu/pyvenv/bin/python3)
+C++ compiler for the host machine: /usr/bin/g++ -m64 (gcc 13.3.0 "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0")
+C++ linker for the host machine: /usr/bin/g++ -m64 ld.bfd 2.42
+Compiler for language rust skipped: feature rust disabled
+Program iasl found: NO
+Checking for size of "void *" : 8 (cached)
+Compiler for C supports arguments -fno-link-libatomic: NO (cached)
+Compiler for C supports link arguments -Wl,-z,relro: YES (cached)
+Compiler for C supports link arguments -Wl,-z,now: YES (cached)
+Checking if "-fzero-call-used-regs=used-gpr" compiles: YES (cached)
+Compiler for C supports arguments -mcx16: YES (cached)
+Compiler for C supports arguments -msse2: YES (cached)
+Compiler for C supports arguments -D_GNU_SOURCE: YES (cached)
+Compiler for C supports arguments -D_FILE_OFFSET_BITS=64: YES (cached)
+Compiler for C supports arguments -D_LARGEFILE_SOURCE: YES (cached)
+Compiler for C supports arguments -fno-strict-aliasing: YES (cached)
+Compiler for C supports arguments -fno-common: YES (cached)
+Compiler for C supports arguments -fwrapv: YES (cached)
+Compiler for C supports arguments -ftrivial-auto-var-init=zero: YES (cached)
+Compiler for C supports arguments -fzero-init-padding-bits=all: NO (cached)
+Compiler for C supports arguments -fzero-call-used-regs=used-gpr: YES (cached)
+Compiler for C supports arguments -fstack-protector-strong: YES (cached)
+Compiler for C supports arguments -Wempty-body: YES (cached)
+Compiler for C supports arguments -Wendif-labels: YES (cached)
+Compiler for C supports arguments -Wexpansion-to-defined: YES (cached)
+Compiler for C supports arguments -Wformat-overflow=2: YES (cached)
+Compiler for C supports arguments -Wformat-security: YES (cached)
+Compiler for C supports arguments -Wformat-y2k: YES (cached)
+Compiler for C supports arguments -Wignored-qualifiers: YES (cached)
+Compiler for C supports arguments -Wimplicit-fallthrough=2: YES (cached)
+Compiler for C supports arguments -Winit-self: YES (cached)
+Compiler for C supports arguments -Wmissing-format-attribute: YES (cached)
+Compiler for C supports arguments -Wmissing-prototypes: YES (cached)
+Compiler for C supports arguments -Wnested-externs: YES (cached)
+Compiler for C supports arguments -Wold-style-declaration: YES (cached)
+Compiler for C supports arguments -Wold-style-definition: YES (cached)
+Compiler for C supports arguments -Wredundant-decls: YES (cached)
+Compiler for C supports arguments -Wshadow=local: YES (cached)
+Compiler for C supports arguments -Wstrict-prototypes: YES (cached)
+Compiler for C supports arguments -Wtype-limits: YES (cached)
+Compiler for C supports arguments -Wundef: YES (cached)
+Compiler for C supports arguments -Wvla: YES (cached)
+Compiler for C supports arguments -Wwrite-strings: YES (cached)
+Compiler for C supports arguments -Wno-gnu-variable-sized-type-not-at-end: NO (cached)
+Compiler for C supports arguments -Wno-initializer-overrides: NO (cached)
+Compiler for C supports arguments -Wno-missing-include-dirs: YES (cached)
+Compiler for C supports arguments -Wno-psabi: YES (cached)
+Compiler for C supports arguments -Wno-shift-negative-value: YES (cached)
+Compiler for C supports arguments -Wno-string-plus-int: NO (cached)
+Compiler for C supports arguments -Wno-tautological-type-limit-compare: NO (cached)
+Compiler for C supports arguments -Wno-typedef-redefinition: NO (cached)
+Compiler for C++ supports arguments -mcx16: YES (cached)
+Compiler for C++ supports arguments -msse2: YES (cached)
+Compiler for C++ supports arguments -D_GNU_SOURCE: YES (cached)
+Compiler for C++ supports arguments -D_FILE_OFFSET_BITS=64: YES (cached)
+Compiler for C++ supports arguments -D_LARGEFILE_SOURCE: YES (cached)
+Compiler for C++ supports arguments -fno-strict-aliasing: YES (cached)
+Compiler for C++ supports arguments -fno-common: YES (cached)
+Compiler for C++ supports arguments -fwrapv: YES (cached)
+Compiler for C++ supports arguments -ftrivial-auto-var-init=zero: YES (cached)
+Compiler for C++ supports arguments -fzero-init-padding-bits=all: NO (cached)
+Compiler for C++ supports arguments -fzero-call-used-regs=used-gpr: YES (cached)
+Compiler for C++ supports arguments -D__STDC_LIMIT_MACROS: YES (cached)
+Compiler for C++ supports arguments -D__STDC_CONSTANT_MACROS: YES (cached)
+Compiler for C++ supports arguments -D__STDC_FORMAT_MACROS: YES (cached)
+Compiler for C++ supports arguments -fstack-protector-strong: YES (cached)
+Compiler for C++ supports arguments -Wempty-body: YES (cached)
+Compiler for C++ supports arguments -Wendif-labels: YES (cached)
+Compiler for C++ supports arguments -Wexpansion-to-defined: YES (cached)
+Compiler for C++ supports arguments -Wformat-overflow=2: YES (cached)
+Compiler for C++ supports arguments -Wformat-security: YES (cached)
+Compiler for C++ supports arguments -Wformat-y2k: YES (cached)
+Compiler for C++ supports arguments -Wignored-qualifiers: YES (cached)
+Compiler for C++ supports arguments -Wimplicit-fallthrough=2: YES (cached)
+Compiler for C++ supports arguments -Winit-self: YES (cached)
+Compiler for C++ supports arguments -Wmissing-format-attribute: YES (cached)
+Compiler for C++ supports arguments -Wmissing-prototypes: NO (cached)
+Compiler for C++ supports arguments -Wnested-externs: NO (cached)
+Compiler for C++ supports arguments -Wold-style-declaration: NO (cached)
+Compiler for C++ supports arguments -Wold-style-definition: NO (cached)
+Compiler for C++ supports arguments -Wredundant-decls: YES (cached)
+Compiler for C++ supports arguments -Wshadow=local: YES (cached)
+Compiler for C++ supports arguments -Wstrict-prototypes: NO (cached)
+Compiler for C++ supports arguments -Wtype-limits: YES (cached)
+Compiler for C++ supports arguments -Wundef: YES (cached)
+Compiler for C++ supports arguments -Wvla: YES (cached)
+Compiler for C++ supports arguments -Wwrite-strings: YES (cached)
+Compiler for C++ supports arguments -Wno-gnu-variable-sized-type-not-at-end: NO (cached)
+Compiler for C++ supports arguments -Wno-initializer-overrides: NO (cached)
+Compiler for C++ supports arguments -Wno-missing-include-dirs: YES (cached)
+Compiler for C++ supports arguments -Wno-psabi: YES (cached)
+Compiler for C++ supports arguments -Wno-shift-negative-value: YES (cached)
+Compiler for C++ supports arguments -Wno-string-plus-int: NO (cached)
+Compiler for C++ supports arguments -Wno-tautological-type-limit-compare: NO (cached)
+Compiler for C++ supports arguments -Wno-typedef-redefinition: NO (cached)
+Program cgcc found: NO
+Library m found: YES
+Dependency threads for host machine found: YES unknown (cached)
+Library util found: YES
+Run-time dependency appleframeworks found: NO  (tried framework)
+Dependency glib-2.0 for host machine found: YES 2.80.0 (cached)
+Dependency gmodule-no-export-2.0 for host machine found: YES 2.80.0 (cached)
+Program scripts/xml-preprocess.py found: YES (/home/riscv/riscv-lab/build/qemu/pyvenv/bin/python3 /home/riscv/riscv-lab/src/qemu/scripts/xml-preprocess.py)
+Dependency zlib for host machine found: YES 1.3 (cached)
+Run-time dependency appleframeworks found: NO  (tried framework)
+Run-time dependency appleframeworks found: NO  (tried framework)
+Checking for function "shm_open" : YES (cached)
+Found pkg-config: YES (/usr/bin/pkg-config) 1.8.1
+Run-time dependency capstone found: YES 4.0.2
+Dependency gmp for host machine found: YES 6.3.0 (cached)
+Run-time dependency x11 found: NO  (tried pkg-config)
+Checking for function "gettid" : YES (cached)
+Dependency libselinux for host machine found: YES 3.5 (cached)
+Checking for function "malloc_trim" : YES (cached)
+Run-time dependency fuse3 found: NO  (tried pkg-config)
+Run-time dependency libbpf found: NO  (tried pkg-config)
+Run-time dependency libdw found: NO  (tried pkg-config)
+Header "linux/fs.h" has symbol "FIFREEZE" : YES (cached)
+Header "linux/fs.h" has symbol "FITRIM" : YES (cached)
+Has header "linux/magic.h" : YES (cached)
+Has header "valgrind/valgrind.h" : NO (cached)
+Has header "linux/btrfs.h" : YES (cached)
+Has header "libdrm/drm.h" : NO (cached)
+Has header "linux/openat2.h" : YES (cached)
+Has header "pty.h" : YES (cached)
+Has header "sys/disk.h" : NO (cached)
+Has header "sys/ioccom.h" : NO (cached)
+Has header "sys/kcov.h" : NO (cached)
+Checking for function "close_range" : NO (cached)
+Checking for function "accept4" : YES (cached)
+Checking for function "clock_adjtime" : YES (cached)
+Checking for function "dup3" : YES (cached)
+Checking for function "fallocate" : YES (cached)
+Checking for function "posix_fallocate" : YES (cached)
+Checking for function "sched_getcpu" : NO (cached)
+Checking for function "posix_memalign" : YES (cached)
+Checking for function "_aligned_malloc" : NO (cached)
+Checking for function "valloc" : YES (cached)
+Checking for function "memalign" : YES (cached)
+Checking for function "ppoll" : YES (cached)
+Checking for function "preadv" : YES (cached)
+Checking for function "pthread_fchdir_np" : NO (cached)
+Checking for function "sendfile" : YES (cached)
+Checking for function "setns" : YES (cached)
+Checking for function "unshare" : YES (cached)
+Checking for function "syncfs" : YES (cached)
+Checking for function "sync_file_range" : YES (cached)
+Checking for function "timerfd_create" : YES (cached)
+Checking for function "getloadavg" : YES (cached)
+Checking for function "htonll" : NO (cached)
+Checking for function "copy_file_range" : YES (cached)
+Checking for function "getifaddrs" : YES (cached)
+Checking for function "openpty" with dependency -lutil: YES (cached)
+Checking for function "strchrnul" : YES (cached)
+Checking for function "system" : YES (cached)
+Header "sys/inotify.h" has symbol "inotify_init1" : YES (cached)
+Checking for function "inotify_init1" : YES (cached)
+Header "linux/blkzoned.h" has symbol "BLKOPENZONE" : YES (cached)
+Header "linux/falloc.h" has symbol "FALLOC_FL_PUNCH_HOLE" : YES (cached)
+Header "linux/falloc.h" has symbol "FALLOC_FL_KEEP_SIZE" : YES (cached)
+Header "linux/falloc.h" has symbol "FALLOC_FL_ZERO_RANGE" : YES (cached)
+Has header "linux/fiemap.h" : YES (cached)
+Header "linux/fs.h" has symbol "FS_IOC_FIEMAP" : YES (cached)
+Header "sched.h" has symbol "getcpu" : YES (cached)
+Checking for function "getrandom" : YES (cached)
+Header "sys/random.h" has symbol "GRND_NONBLOCK" : YES (cached)
+Header "sys/prctl.h" has symbol "PR_SET_TIMERSLACK" : YES (cached)
+Header "linux/rtnetlink.h" has symbol "IFLA_PROTO_DOWN" : YES (cached)
+Header "sys/sysmacros.h" has symbol "makedev" : YES (cached)
+Header "getopt.h" has symbol "optreset" : NO (cached)
+Header "netinet/in.h" has symbol "IPPROTO_MPTCP" : YES (cached)
+Header "netinet/tcp.h" has symbol "TCP_KEEPCNT" : YES (cached)
+Header "netinet/tcp.h" has symbol "TCP_KEEPIDLE" : YES (cached)
+Header "netinet/tcp.h" has symbol "TCP_KEEPINTVL" : YES (cached)
+Checking whether type "struct sigevent" has member "sigev_notify_thread_id" : NO (cached)
+Checking whether type "struct stat" has member "st_atim" : YES (cached)
+Checking whether type "struct blk_zone" has member "capacity" : YES (cached)
+Checking for type "struct iovec" : YES (cached)
+Checking for type "struct utmpx" : YES (cached)
+Header "asm/hwprobe.h" has symbol "RISCV_HWPROBE_EXT_ZBA" : NO (cached)
+Header "linux/vm_sockets.h" has symbol "AF_VSOCK" : YES (cached)
+Program scripts/minikconf.py found: YES (/home/riscv/riscv-lab/build/qemu/pyvenv/bin/python3 /home/riscv/riscv-lab/src/qemu/scripts/minikconf.py)
+Configuring riscv64-linux-user-config-target.h using configuration
+Program scripts/make-config-poison.sh found: YES (/home/riscv/riscv-lab/src/qemu/scripts/make-config-poison.sh)
+
+Executing subproject libvhost-user for machine: host 
+
+libvhost-user| Project name: libvhost-user
+libvhost-user| Project version: undefined
+libvhost-user| C compiler for the host machine: /usr/bin/gcc -m64 (gcc 13.3.0 "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0")
+libvhost-user| C linker for the host machine: /usr/bin/gcc -m64 ld.bfd 2.42
+libvhost-user| Compiler for C supports arguments -Wsign-compare: YES (cached)
+libvhost-user| Compiler for C supports arguments -Wdeclaration-after-statement: YES (cached)
+libvhost-user| Compiler for C supports arguments -Wstrict-aliasing: YES (cached)
+libvhost-user| Dependency threads for host machine found: YES unknown (cached)
+libvhost-user| Dependency glib-2.0 for host machine found: YES 2.80.0 (overridden)
+libvhost-user| Build targets in project: 4
+libvhost-user| Subproject libvhost-user finished.
+
+
+Executing subproject libvduse for machine: host 
+
+libvduse| Project name: libvduse
+libvduse| Project version: undefined
+libvduse| C compiler for the host machine: /usr/bin/gcc -m64 (gcc 13.3.0 "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0")
+libvduse| C linker for the host machine: /usr/bin/gcc -m64 ld.bfd 2.42
+libvduse| Compiler for C supports arguments -Wsign-compare: YES (cached)
+libvduse| Compiler for C supports arguments -Wdeclaration-after-statement: YES (cached)
+libvduse| Compiler for C supports arguments -Wstrict-aliasing: YES (cached)
+libvduse| Build targets in project: 5
+libvduse| Subproject libvduse finished.
+
+Configuring config-host.h using configuration
+Configuring run using configuration
+Program scripts/hxtool found: YES (/home/riscv/riscv-lab/src/qemu/scripts/hxtool)
+Program scripts/shaderinclude.py found: YES (/home/riscv/riscv-lab/build/qemu/pyvenv/bin/python3 /home/riscv/riscv-lab/src/qemu/scripts/shaderinclude.py)
+Program scripts/qapi-gen.py found: YES (/home/riscv/riscv-lab/build/qemu/pyvenv/bin/python3 /home/riscv/riscv-lab/src/qemu/scripts/qapi-gen.py)
+Program scripts/qemu-version.sh found: YES (/home/riscv/riscv-lab/src/qemu/scripts/qemu-version.sh)
+Configuring qemu-plugin.symbols with command
+Program scripts/decodetree.py found: YES (/home/riscv/riscv-lab/build/qemu/pyvenv/bin/python3 /home/riscv/riscv-lab/src/qemu/scripts/decodetree.py)
+Program ../scripts/feature_to_c.py found: YES (/home/riscv/riscv-lab/build/qemu/pyvenv/bin/python3 /home/riscv/riscv-lab/src/qemu/gdbstub/../scripts/feature_to_c.py)
+Program scripts/modinfo-collect.py found: YES (/home/riscv/riscv-lab/build/qemu/pyvenv/bin/python3 /home/riscv/riscv-lab/src/qemu/scripts/modinfo-collect.py)
+Program scripts/modinfo-generate.py found: YES (/home/riscv/riscv-lab/build/qemu/pyvenv/bin/python3 /home/riscv/riscv-lab/src/qemu/scripts/modinfo-generate.py)
+Program scripts/rust/rust_root_crate.sh found: YES (/home/riscv/riscv-lab/src/qemu/scripts/rust/rust_root_crate.sh)
+Program dtc found: YES (/usr/bin/dtc)
+Program qemu-keymap found: NO
+Program /home/riscv/riscv-lab/build/qemu/pyvenv/bin/sphinx-build skipped: feature docs disabled
+Program /home/riscv/riscv-lab/src/qemu/scripts/decodetree.py found: YES (/home/riscv/riscv-lab/build/qemu/pyvenv/bin/python3 /home/riscv/riscv-lab/src/qemu/scripts/decodetree.py)
+
+Executing subproject berkeley-softfloat-3 for machine: host 
+
+berkeley-softfloat-3| Project name: berkeley-softfloat-3
+berkeley-softfloat-3| Project version: undefined
+berkeley-softfloat-3| C compiler for the host machine: /usr/bin/gcc -m64 (gcc 13.3.0 "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0")
+berkeley-softfloat-3| C linker for the host machine: /usr/bin/gcc -m64 ld.bfd 2.42
+berkeley-softfloat-3| Configuring platform.h using configuration
+berkeley-softfloat-3| Build targets in project: 170
+berkeley-softfloat-3| Subproject berkeley-softfloat-3 finished.
+
+
+Executing subproject berkeley-testfloat-3 for machine: host 
+
+berkeley-testfloat-3| Project name: berkeley-testfloat-3
+berkeley-testfloat-3| Project version: undefined
+berkeley-testfloat-3| C compiler for the host machine: /usr/bin/gcc -m64 (gcc 13.3.0 "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0")
+berkeley-testfloat-3| C linker for the host machine: /usr/bin/gcc -m64 ld.bfd 2.42
+berkeley-testfloat-3| Configuring platform.h using configuration
+berkeley-testfloat-3| Compiler for C supports arguments -Wno-ignored-pragmas: NO (cached)
+berkeley-testfloat-3| Build targets in project: 172
+berkeley-testfloat-3| Subproject berkeley-testfloat-3 finished.
+
+Program env found: YES (/usr/bin/env)
+Program ../docker/docker.py found: YES (/home/riscv/riscv-lab/src/qemu/tests/tcg/../docker/docker.py)
+Program gdb found: YES (/usr/bin/gdb)
+Program ./scripts/check_plugin_output.sh found: YES (/home/riscv/riscv-lab/src/qemu/tests/tcg/./scripts/check_plugin_output.sh)
+Program ../guest-debug/run-test.py found: YES (/home/riscv/riscv-lab/src/qemu/tests/tcg/../guest-debug/run-test.py)
+Program ./scripts/record_replay.sh found: YES (/home/riscv/riscv-lab/src/qemu/tests/tcg/./scripts/record_replay.sh)
+Program ./scripts/run_and_diff.sh found: YES (/home/riscv/riscv-lab/src/qemu/tests/tcg/./scripts/run_and_diff.sh)
+Program ./scripts/run_with_input.sh found: YES (/home/riscv/riscv-lab/src/qemu/tests/tcg/./scripts/run_with_input.sh)
+Program ./scripts/run_and_check_forbidden_output.sh found: YES (/home/riscv/riscv-lab/src/qemu/tests/tcg/./scripts/run_and_check_forbidden_output.sh)
+Program ./validate-memory-counts.py found: YES (/home/riscv/riscv-lab/src/qemu/tests/tcg/multiarch/system/./validate-memory-counts.py)
+Program plugin/regex-compare.sh found: YES (/home/riscv/riscv-lab/src/qemu/tests/tcg/multiarch/plugin/regex-compare.sh)
+Program ./validate-patch.py found: YES (/home/riscv/riscv-lab/src/qemu/tests/tcg/x86_64/system/./validate-patch.py)
+Program riscv64-linux-gnu-gcc found: NO
+Program diff found: YES (/usr/bin/diff)
+Program dbus-daemon found: YES (/usr/bin/dbus-daemon)
+Run-time dependency sysprof-capture-4 found: NO  (tried pkg-config)
+Dependency glib-2.0 for host machine found: YES 2.80.0 (cached)
+Program initrd-stress.sh found: YES (/home/riscv/riscv-lab/src/qemu/tests/migration-stress/initrd-stress.sh)
+Build targets in project: 242
+
+qemu 11.1.50
+
+  Build environment
+    Build directory                 : /home/riscv/riscv-lab/build/qemu
+    Source path                     : /home/riscv/riscv-lab/src/qemu
+    Download dependencies           : YES
+
+  Directories
+    Install prefix                  : /home/riscv/riscv-lab/install
+    BIOS directory                  : share/qemu
+    firmware path                   : share/qemu-firmware
+    binary directory                : /home/riscv/riscv-lab/install/bin
+    library directory               : /home/riscv/riscv-lab/install/lib/x86_64-linux-gnu
+    module directory                : lib/x86_64-linux-gnu/qemu
+    libexec directory               : /home/riscv/riscv-lab/install/libexec
+    include directory               : /home/riscv/riscv-lab/install/include
+    config directory                : /home/riscv/riscv-lab/install/etc
+    local state directory           : /home/riscv/riscv-lab/install/var
+    Manual directory                : /home/riscv/riscv-lab/install/share/man
+    Doc directory                   : /home/riscv/riscv-lab/install/share/doc
+
+  Host binaries
+    python                          : /home/riscv/riscv-lab/build/qemu/pyvenv/bin/python3 (version: 3.12)
+    sphinx-build                    : NO
+    iasl                            : NO
+    genisoimage                     : 
+
+  Configurable features
+    Documentation                   : NO
+    system-mode emulation           : NO
+    user-mode emulation             : YES
+    block layer                     : NO
+    Install blobs                   : YES
+    module support                  : NO
+    fuzzing support                 : NO
+    Trace backends                  : log
+    QOM debugging                   : YES
+    Relocatable install             : YES
+    vhost-kernel support            : YES
+    vhost-net support               : YES
+    vhost-user support              : YES
+    vhost-user-crypto support       : YES
+    vhost-user-blk server support   : NO
+    vhost-vdpa support              : YES
+    build guest agent               : NO
+
+  Compilation
+    host CPU                        : x86_64
+    host endianness                 : little
+    C compiler                      : /usr/bin/gcc -m64
+    Host C compiler                 : /usr/bin/gcc -m64
+    C++ compiler                    : /usr/bin/g++ -m64
+    Objective-C compiler            : NO
+    Rust support                    : NO
+    CFLAGS                          : -g -O2
+    CXXFLAGS                        : -g -O2
+    QEMU_CFLAGS                     : -mcx16 -msse2 -D_GNU_SOURCE -D_FILE_OFFSET_BITS=64 -D_LARGEFILE_SOURCE -fno-strict-aliasing -fno-common -fwrapv -ftrivial-auto-var-init=zero -fzero-init-padding-bits=all -fzero-call-used-regs=used-gpr -fstack-protector-strong
+    QEMU_CXXFLAGS                   : -mcx16 -msse2 -D_GNU_SOURCE -D_FILE_OFFSET_BITS=64 -D_LARGEFILE_SOURCE -fno-strict-aliasing -fno-common -fwrapv -ftrivial-auto-var-init=zero -fzero-init-padding-bits=all -fzero-call-used-regs=used-gpr -D__STDC_LIMIT_MACROS -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -fstack-protector-strong
+    QEMU_LDFLAGS                    : -fstack-protector-strong -Wl,-z,relro -Wl,-z,now
+    link-time optimization (LTO)    : NO
+    PIE                             : YES
+    static build                    : NO
+    malloc trim support             : YES
+    membarrier                      : NO
+    debug graph lock                : NO
+    debug stack usage               : NO
+    mutex debugging                 : NO
+    memory allocator                : system
+    avx2 optimization               : YES
+    avx512bw optimization           : YES
+    gcov                            : NO
+    thread sanitizer                : NO
+    CFI support                     : NO
+    strip binaries                  : NO
+    sparse                          : NO
+    mingw32 support                 : NO
+
+  TCG tests
+    gdb                             : /usr/bin/gdb
+    container command               : NO
+    container registry              : registry.gitlab.com/qemu-project/qemu
+    cc for riscv64-linux-user       : NO
+
+  Targets and accelerators
+    TCG support                     : YES
+    TCG backend                     : native (x86_64)
+    TCG plugins                     : YES
+    TCG debug enabled               : NO
+    syscall buffer debugging support: NO
+    target list                     : riscv64-linux-user
+
+  Block layer support
+    coroutine backend               : ucontext
+    coroutine pool                  : YES
+
+  Crypto
+    TLS priority                    : NORMAL
+    GNUTLS support                  : NO
+    libgcrypt                       : NO
+    nettle                          : NO
+    SM4 ALG support                 : NO
+    SM3 ALG support                 : NO
+    AF_ALG support                  : NO
+    rng-none                        : NO
+    Linux keyring                   : YES
+    Linux keyutils                  : NO
+
+  User interface
+    D-Bus display                   : NO
+    SDL support                     : NO
+    SDL image support               : NO
+    GTK support                     : NO
+    pixman                          : NO
+    VTE support                     : NO
+    PNG support                     : NO
+    VNC support                     : NO
+    VNC D-Bus server (qemu-vnc)     : NO
+    spice protocol support          : NO
+    curses support                  : NO
+    brlapi support                  : NO
+
+  Graphics backends
+    VirGL support                   : NO
+    Rutabaga support                : NO
+
+  Audio backends
+    OSS support                     : NO
+    sndio support                   : NO
+    ALSA support                    : NO
+    PulseAudio support              : NO
+    PipeWire support                : NO
+    JACK support                    : NO
+
+  Network backends
+    AF_XDP support                  : NO
+    passt support                   : NO
+    slirp support                   : NO
+    vde support                     : NO
+    netmap support                  : NO
+    l2tpv3 support                  : NO
+
+  Dependencies
+    libtasn1                        : NO
+    PAM                             : NO
+    iconv support                   : NO
+    blkio support                   : NO
+    curl support                    : NO
+    Multipath support               : NO
+    Linux AIO support               : Cleaning... 0 files.
+NO
+    Linux io_uring support          : NO
+    ATTR/XATTR support              : YES
+    RDMA support                    : NO
+    fdt support                     : NO
+    libcap-ng support               : NO
+    bpf support                     : NO
+    rbd support                     : NO
+    smartcard support               : NO
+    U2F support                     : NO
+    libusb                          : NO
+    usb net redir                   : NO
+    OpenGL support (epoxy)          : NO
+    GBM                             : NO
+    libiscsi support                : NO
+    libnfs support                  : NO
+    seccomp support                 : NO
+    hv-balloon support              : NO
+    TPM support                     : YES
+    IGVM support                    : NO
+    libssh support                  : NO
+    lzo support                     : NO
+    snappy support                  : NO
+    bzip2 support                   : NO
+    lzfse support                   : NO
+    zstd support                    : NO
+    Query Processing Library support: NO
+    UADK Library support            : NO
+    qatzip support                  : NO
+    NUMA host support               : NO
+    capstone                        : YES 4.0.2
+    libpmem support                 : NO
+    libdaxctl support               : NO
+    libcbor support                 : NO
+    libudev                         : NO
+    FUSE lseek                      : NO
+    selinux                         : YES 3.5
+    libdw                           : NO
+    valgrind                        : NO
+
+  Subprojects (for host machine)
+    berkeley-softfloat-3            : YES
+    berkeley-testfloat-3            : YES
+    libvduse                        : YES
+    libvhost-user                   : YES
+
+  User defined options
+    Native files                    : /home/riscv/riscv-lab/build/qemu/config-meson.cross
+    docs                            : disabled
+    plugins                         : true
+    prefix                          : /home/riscv/riscv-lab/install
+    werror                          : false
+
+Found ninja-1.11.1 at /usr/bin/ninja
+Running postconf script '/home/riscv/riscv-lab/build/qemu/pyvenv/bin/python3 /home/riscv/riscv-lab/src/qemu/scripts/symlink-install-tree.py'
+ninja: no work to do.
+[1/1023] Compiling C object subprojects/libvhost-user/link-test.p/link-test.c.o
+[2/1023] Compiling C object subprojects/libvhost-user/libvhost-user-glib.a.p/libvhost-user-glib.c.o
+[3/1023] Linking static target subprojects/libvhost-user/libvhost-user-glib.a
+[4/1023] Compiling C object subprojects/libvduse/libvduse.a.p/libvduse.c.o
+[5/1023] Linking static target subprojects/libvduse/libvduse.a
+[6/1023] Compiling C object subprojects/libvhost-user/libvhost-user.a.p/libvhost-user.c.o
+[7/1023] Linking static target subprojects/libvhost-user/libvhost-user.a
+[8/1023] Linking target subprojects/libvhost-user/link-test
+[9/1023] Generating qemu-version.h with a custom command (wrapped by meson to capture output)
+fatal: No names found, cannot describe anything.
+
+[10/1023] Generating trace/trace-root.h with a custom command
+[11/1023] Generating trace/trace-root.c with a custom command
+[12/1023] Generating trace/trace-crypto.c with a custom command
+[13/1023] Generating trace/trace-crypto.h with a custom command
+[14/1023] Generating trace/trace-qapi.c with a custom command
+[15/1023] Generating trace/trace-qapi.h with a custom command
+[16/1023] Generating trace/trace-qom.h with a custom command
+[17/1023] Generating trace/trace-qom.c with a custom command
+[18/1023] Generating trace/trace-monitor.c with a custom command
+[19/1023] Generating trace/trace-monitor.h with a custom command
+[20/1023] Generating trace/trace-util.c with a custom command
+[21/1023] Generating trace/trace-util.h with a custom command
+[22/1023] Generating trace/trace-gdbstub.c with a custom command
+[23/1023] Generating trace/trace-gdbstub.h with a custom command
+[24/1023] Generating trace/trace-tools_qemu_vnc.h with a custom command
+[25/1023] Generating trace/trace-tools_qemu_vnc.c with a custom command
+[26/1023] Generating trace/trace-linux_user.c with a custom command
+[27/1023] Generating trace/trace-linux_user.h with a custom command
+[28/1023] Generating trace/trace-accel_tcg.h with a custom command
+[29/1023] Generating trace/trace-accel_tcg.c with a custom command
+[30/1023] Generating trace/trace-hw_core.c with a custom command
+[31/1023] Generating trace/trace-hw_core.h with a custom command
+[32/1023] Generating trace/trace-target_arm.c with a custom command
+[33/1023] Generating trace/trace-target_arm.h with a custom command
+[34/1023] Generating trace/trace-target_arm_hvf.c with a custom command
+[35/1023] Generating trace/trace-target_arm_hvf.h with a custom command
+[36/1023] Generating trace/trace-target_arm_tcg.h with a custom command
+[37/1023] Generating trace/trace-target_arm_tcg.c with a custom command
+[38/1023] Generating trace/trace-target_hppa.c with a custom command
+[39/1023] Generating trace/trace-target_hppa.h with a custom command
+[40/1023] Generating trace/trace-target_i386.c with a custom command
+[41/1023] Generating trace/trace-target_i386.h with a custom command
+[42/1023] Generating trace/trace-target_i386_kvm.h with a custom command
+[43/1023] Generating trace/trace-target_i386_kvm.c with a custom command
+[44/1023] Generating trace/trace-target_i386_whpx.h with a custom command
+[45/1023] Generating trace/trace-target_i386_whpx.c with a custom command
+[46/1023] Generating trace/trace-target_loongarch.h with a custom command
+[47/1023] Generating trace/trace-target_loongarch.c with a custom command
+[48/1023] Generating trace/trace-target_mips_tcg.h with a custom command
+[49/1023] Generating trace/trace-target_mips_tcg.c with a custom command
+[50/1023] Generating trace/trace-target_ppc.h with a custom command
+[51/1023] Generating trace/trace-target_ppc.c with a custom command
+[52/1023] Generating trace/trace-target_riscv.h with a custom command
+[53/1023] Generating trace/trace-target_riscv.c with a custom command
+[54/1023] Generating trace/trace-target_s390x.h with a custom command
+[55/1023] Generating trace/trace-target_s390x.c with a custom command
+[56/1023] Generating trace/trace-target_s390x_kvm.h with a custom command
+[57/1023] Generating trace/trace-target_s390x_kvm.c with a custom command
+[58/1023] Generating trace/trace-target_sparc.h with a custom command
+[59/1023] Generating trace/trace-target_sparc.c with a custom command
+[60/1023] Generating trace/trace-events-all with a custom command (wrapped by meson to capture output)
+[61/1023] Compiling C object libqom.a.p/qom_container.c.o
+[62/1023] Compiling C object libqom.a.p/qom_object_interfaces.c.o
+[63/1023] Compiling C object libqom.a.p/qom_qom-qobject.c.o
+[64/1023] Compiling C object libevent-loop-base.a.p/event-loop-base.c.o
+[65/1023] Compiling C object libqom.a.p/qom_object.c.o
+[66/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-introspect.c.o
+[67/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types.c.o
+[68/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit.c.o
+[69/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands.c.o
+[70/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-init-commands.c.o
+[71/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-emit-events.c.o
+[72/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events.c.o
+[73/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-builtin-types.c.o
+[74/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-authz.c.o
+[75/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-builtin-visit.c.o
+[76/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-authz.c.o
+[77/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-block.c.o
+[78/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-block.c.o
+[79/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-block-core.c.o
+[80/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-block-export.c.o
+[81/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-block-export.c.o
+[82/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-char.c.o
+[83/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-char.c.o
+[84/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-common.c.o
+[85/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-common.c.o
+[86/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-compat.c.o
+[87/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-compat.c.o
+[88/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-control.c.o
+[89/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-control.c.o
+[90/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-crypto.c.o
+[91/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-block-core.c.o
+[92/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-cxl.c.o
+[93/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-crypto.c.o
+[94/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-dump.c.o
+[95/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-cxl.c.o
+[96/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-dump.c.o
+[97/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-ebpf.c.o
+[98/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-ebpf.c.o
+[99/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-error.c.o
+[100/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-error.c.o
+[101/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-introspect.c.o
+[102/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-job.c.o
+[103/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-introspect.c.o
+[104/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-job.c.o
+[105/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-machine-common.c.o
+[106/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-machine-common.c.o
+[107/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-machine.c.o
+[108/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-machine-s390x.c.o
+[109/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-machine-s390x.c.o
+[110/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-migration.c.o
+[111/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-machine.c.o
+[112/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-misc.c.o
+[113/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-migration.c.o
+[114/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-misc.c.o
+[115/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-net.c.o
+[116/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-pragma.c.o
+[117/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-pragma.c.o
+[118/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-qom.c.o
+[119/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-net.c.o
+[120/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-replay.c.o
+[121/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-replay.c.o
+[122/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-run-state.c.o
+[123/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-run-state.c.o
+[124/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-qom.c.o
+[125/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-sockets.c.o
+[126/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-stats.c.o
+[127/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-sockets.c.o
+[128/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-trace.c.o
+[129/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-stats.c.o
+[130/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-trace.c.o
+[131/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-transaction.c.o
+[132/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-vfio.c.o
+[133/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-transaction.c.o
+[134/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-vfio.c.o
+[135/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-virtio.c.o
+[136/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-yank.c.o
+[137/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-yank.c.o
+[138/1023] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-virtio.c.o
+[139/1023] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-root.c.o
+[140/1023] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-crypto.c.o
+[141/1023] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi.c.o
+[142/1023] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qom.c.o
+[143/1023] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-monitor.c.o
+[144/1023] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-util.c.o
+[145/1023] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-gdbstub.c.o
+[146/1023] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-tools_qemu_vnc.c.o
+[147/1023] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-linux_user.c.o
+[148/1023] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-accel_tcg.c.o
+[149/1023] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_core.c.o
+[150/1023] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-target_arm.c.o
+[151/1023] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-target_arm_hvf.c.o
+[152/1023] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-target_arm_tcg.c.o
+[153/1023] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-target_hppa.c.o
+[154/1023] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-target_i386.c.o
+[155/1023] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-target_i386_kvm.c.o
+[156/1023] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-target_i386_whpx.c.o
+[157/1023] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-target_loongarch.c.o
+[158/1023] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-target_mips_tcg.c.o
+[159/1023] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-target_ppc.c.o
+[160/1023] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-target_riscv.c.o
+[161/1023] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-target_s390x.c.o
+[162/1023] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-target_s390x_kvm.c.o
+[163/1023] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-target_sparc.c.o
+[164/1023] Compiling C object libqemuutil.a.p/qapi_qapi-clone-visitor.c.o
+[165/1023] Compiling C object libqemuutil.a.p/qapi_opts-visitor.c.o
+[166/1023] Compiling C object libqemuutil.a.p/qapi_qapi-dealloc-visitor.c.o
+[167/1023] Compiling C object libqemuutil.a.p/qapi_qapi-forward-visitor.c.o
+[168/1023] Compiling C object libqemuutil.a.p/qapi_qapi-util.c.o
+[169/1023] Compiling C object libqemuutil.a.p/qapi_qapi-visit-core.c.o
+[170/1023] Compiling C object libqemuutil.a.p/qapi_qobject-input-visitor.c.o
+[171/1023] Compiling C object libqemuutil.a.p/qapi_qobject-output-visitor.c.o
+[172/1023] Compiling C object libqemuutil.a.p/qapi_string-input-visitor.c.o
+[173/1023] Compiling C object libqemuutil.a.p/qobject_qnull.c.o
+[174/1023] Compiling C object libqemuutil.a.p/qapi_string-output-visitor.c.o
+[175/1023] Compiling C object libqemuutil.a.p/qobject_qnum.c.o
+[176/1023] Compiling C object libqemuutil.a.p/qobject_qstring.c.o
+[177/1023] Compiling C object libqemuutil.a.p/qobject_qlist.c.o
+[178/1023] Compiling C object libqemuutil.a.p/qobject_qdict.c.o
+[179/1023] Compiling C object libqemuutil.a.p/qobject_qbool.c.o
+[180/1023] Compiling C object libqemuutil.a.p/qobject_qlit.c.o
+[181/1023] Compiling C object libqemuutil.a.p/qobject_qjson.c.o
+[182/1023] Compiling C object libqemuutil.a.p/qobject_qobject.c.o
+[183/1023] Compiling C object libqemuutil.a.p/qobject_json-lexer.c.o
+[184/1023] Compiling C object libqemuutil.a.p/qobject_json-writer.c.o
+[185/1023] Compiling C object libqemuutil.a.p/qobject_json-streamer.c.o
+[186/1023] Compiling C object libqemuutil.a.p/qobject_json-parser.c.o
+[187/1023] Compiling C object libqemuutil.a.p/qobject_block-qdict.c.o
+[188/1023] Compiling C object libqemuutil.a.p/util_osdep.c.o
+[189/1023] Compiling C object libqemuutil.a.p/util_unicode.c.o
+[190/1023] Compiling C object libqemuutil.a.p/util_qemu-timer-common.c.o
+[191/1023] Compiling C object libqemuutil.a.p/util_cutils.c.o
+[192/1023] Compiling C object libqemuutil.a.p/util_thread-context.c.o
+[193/1023] Compiling C object libqemuutil.a.p/util_fdmon-poll.c.o
+[194/1023] Compiling C object libqemuutil.a.p/util_aio-posix.c.o
+[195/1023] Compiling C object libqemuutil.a.p/util_compatfd.c.o
+[196/1023] Compiling C object libqemuutil.a.p/util_fdmon-epoll.c.o
+[197/1023] Compiling C object libqemuutil.a.p/util_event_notifier-posix.c.o
+[198/1023] Compiling C object libqemuutil.a.p/util_mmap-alloc.c.o
+[199/1023] Compiling C object libqemuutil.a.p/util_qemu-thread-posix.c.o
+[200/1023] Compiling C object libqemuutil.a.p/util_oslib-posix.c.o
+[201/1023] Compiling C object libqemuutil.a.p/util_memfd.c.o
+[202/1023] Compiling C object libqemuutil.a.p/util_drm.c.o
+[203/1023] Compiling C object libqemuutil.a.p/util_datadir.c.o
+[204/1023] Compiling C object libqemuutil.a.p/util_defer-call.c.o
+[205/1023] Compiling C object libqemuutil.a.p/util_path.c.o
+[206/1023] Compiling C object libqemuutil.a.p/util_envlist.c.o
+[207/1023] Compiling C object libqemuutil.a.p/util_event.c.o
+[208/1023] Compiling C object libqemuutil.a.p/util_module.c.o
+[209/1023] Compiling C object libqemuutil.a.p/util_hexdump.c.o
+[210/1023] Compiling C object libqemuutil.a.p/util_host-utils.c.o
+[211/1023] Compiling C object libqemuutil.a.p/util_bitops.c.o
+[212/1023] Compiling C object libqemuutil.a.p/util_bitmap.c.o
+[213/1023] Compiling C object libqemuutil.a.p/util_fifo8.c.o
+[214/1023] Compiling C object libqemuutil.a.p/util_cacheflush.c.o
+[215/1023] Compiling C object libqemuutil.a.p/util_error.c.o
+[216/1023] Compiling C object libqemuutil.a.p/util_error-report.c.o
+[217/1023] Compiling C object libqemuutil.a.p/util_qemu-print.c.o
+[218/1023] Compiling C object libqemuutil.a.p/util_id.c.o
+[219/1023] Compiling C object libqemuutil.a.p/util_notify.c.o
+[220/1023] Compiling C object libqemuutil.a.p/util_qemu-config.c.o
+[221/1023] Compiling C object libqemuutil.a.p/util_qemu-progress.c.o
+[222/1023] Compiling C object libqemuutil.a.p/util_keyval.c.o
+[223/1023] Compiling C object libqemuutil.a.p/util_qemu-option.c.o
+[224/1023] Compiling C object libqemuutil.a.p/util_crc32.c.o
+[225/1023] Compiling C object libqemuutil.a.p/util_crc32c.c.o
+[226/1023] Compiling C object libqemuutil.a.p/util_uuid.c.o
+[227/1023] Compiling C object libqemuutil.a.p/util_getauxval.c.o
+[228/1023] Compiling C object libqemuutil.a.p/util_rcu.c.o
+[229/1023] Compiling C object libqemuutil.a.p/util_log.c.o
+[230/1023] Compiling C object libqemuutil.a.p/util_qdist.c.o
+[231/1023] Compiling C object libqemuutil.a.p/util_qht.c.o
+[232/1023] Compiling C object libqemuutil.a.p/util_qsp.c.o
+[233/1023] Compiling C object libqemuutil.a.p/util_range.c.o
+[234/1023] Compiling C object libqemuutil.a.p/util_systemd.c.o
+[235/1023] Compiling C object libqemuutil.a.p/util_reserved-region.c.o
+[236/1023] Compiling C object libqemuutil.a.p/util_transactions.c.o
+[237/1023] Compiling C object libqemuutil.a.p/util_guest-random.c.o
+[238/1023] Compiling C object libqemuutil.a.p/util_int128.c.o
+[239/1023] Compiling C object libqemuutil.a.p/util_memalign.c.o
+[240/1023] Compiling C object libqemuutil.a.p/util_interval-tree.c.o
+[241/1023] Compiling C object libqemuutil.a.p/util_lockcnt.c.o
+[242/1023] Compiling C object libqemuutil.a.p/util_cpuinfo-i386.c.o
+[243/1023] Compiling C object libqemuutil.a.p/crypto_clmul.c.o
+[244/1023] Compiling C object libqemuutil.a.p/crypto_init.c.o
+[245/1023] Compiling C object libqemuutil.a.p/crypto_aes.c.o
+[246/1023] Compiling C object libqemuutil.a.p/crypto_sm4.c.o
+[247/1023] Compiling C object libqemuutil.a.p/crypto_random-platform.c.o
+[248/1023] Compiling C object libqemuutil.a.p/trace_control.c.o
+[249/1023] Compiling C object libqemuutil.a.p/stubs_cpu-get-clock.c.o
+[250/1023] Compiling C object libqemuutil.a.p/stubs_fdset.c.o
+[251/1023] Compiling C object libqemuutil.a.p/stubs_iothread-lock.c.o
+[252/1023] Compiling C object libqemuutil.a.p/stubs_is-daemonized.c.o
+[253/1023] Compiling C object libqemuutil.a.p/stubs_monitor-core.c.o
+[254/1023] Compiling C object libqemuutil.a.p/stubs_monitor-cur.c.o
+[255/1023] Compiling C object libqemuutil.a.p/stubs_monitor-hmp.c.o
+[256/1023] Compiling C object libqemuutil.a.p/stubs_qapi-event-emit.c.o
+[257/1023] Compiling C object libqemuutil.a.p/stubs_replay-mode.c.o
+[258/1023] Compiling C object libqemuutil.a.p/stubs_trace-control.c.o
+[259/1023] Compiling C object libqemuutil.a.p/stubs_qtest.c.o
+[260/1023] Compiling C object libqemuutil.a.p/stubs_vm-stop.c.o
+[261/1023] Compiling C object libqemuutil.a.p/stubs_vmstate.c.o
+[262/1023] Compiling C object libqemuutil.a.p/stubs_cpu-synchronize-state.c.o
+[263/1023] Compiling C object libqemuutil.a.p/stubs_cpu-destroy-address-spaces.c.o
+[264/1023] Compiling C object libqemuutil.a.p/stubs_qom-compat-properties.c.o
+[265/1023] Compiling C object libqemuutil.a.p/stubs_qdev.c.o
+[266/1023] Compiling C object libqemuutil.a.p/stubs_replay.c.o
+[267/1023] Compiling C object libqemuutil.a.p/stubs_hotplug-stubs.c.o
+[268/1023] Compiling C object libqemuutil.a.p/stubs_sysbus.c.o
+[269/1023] Compiling C object libqemuutil.a.p/semihosting_stubs-all.c.o
+[270/1023] Compiling C object libqemuutil.a.p/semihosting_stubs-system.c.o
+[271/1023] Compiling C object libqemuutil.a.p/semihosting_arm-compat-semi-stub.c.o
+[272/1023] Compiling C object libqemuutil.a.p/fsdev_qemu-fsdev-dummy.c.o
+[273/1023] Compiling C object libqemuutil.a.p/migration_vfio-stub.c.o
+[274/1023] Compiling C object libqemuutil.a.p/net_vhost-user-stub.c.o
+[275/1023] Compiling C object libqemuutil.a.p/net_vhost-vdpa-stub.c.o
+[276/1023] Linking static target libqemuutil.a
+[277/1023] Compiling C object contrib/plugins/libbbv.so.p/bbv.c.o
+[278/1023] Linking target contrib/plugins/libbbv.so
+[279/1023] Compiling C object contrib/plugins/libcflow.so.p/cflow.c.o
+[280/1023] Linking target contrib/plugins/libcflow.so
+[281/1023] Compiling C object contrib/plugins/libcache.so.p/cache.c.o
+[282/1023] Linking target contrib/plugins/libcache.so
+[283/1023] Compiling C object contrib/plugins/libdrcov.so.p/drcov.c.o
+[284/1023] Linking target contrib/plugins/libdrcov.so
+[285/1023] Compiling C object contrib/plugins/libhotblocks.so.p/hotblocks.c.o
+[286/1023] Linking target contrib/plugins/libhotblocks.so
+[287/1023] Compiling C object contrib/plugins/libexeclog.so.p/execlog.c.o
+[288/1023] Linking target contrib/plugins/libexeclog.so
+[289/1023] Compiling C object contrib/plugins/libhotpages.so.p/hotpages.c.o
+[290/1023] Linking target contrib/plugins/libhotpages.so
+[291/1023] Compiling C object contrib/plugins/libhowvec.so.p/howvec.c.o
+[292/1023] Linking target contrib/plugins/libhowvec.so
+[293/1023] Compiling C object contrib/plugins/libhwprofile.so.p/hwprofile.c.o
+[294/1023] Linking target contrib/plugins/libhwprofile.so
+[295/1023] Compiling C object contrib/plugins/libips.so.p/ips.c.o
+[296/1023] Linking target contrib/plugins/libips.so
+[297/1023] Compiling C object contrib/plugins/libstoptrigger.so.p/stoptrigger.c.o
+[298/1023] Compiling C object contrib/plugins/libtraps.so.p/traps.c.o
+[299/1023] Linking target contrib/plugins/libstoptrigger.so
+[300/1023] Linking target contrib/plugins/libtraps.so
+[301/1023] Compiling C object contrib/plugins/liblockstep.so.p/lockstep.c.o
+[302/1023] Linking target contrib/plugins/liblockstep.so
+[303/1023] Compiling C object contrib/plugins/libdlcall.so.p/dlcall.c.o
+[304/1023] Linking target contrib/plugins/libdlcall.so
+[305/1023] Compiling C object contrib/plugins/libuftrace.so.p/uftrace.c.o
+[306/1023] Linking target contrib/plugins/libuftrace.so
+[307/1023] Compiling C object linux-user/gen-vdso.p/gen-vdso.c.o
+[308/1023] Linking target linux-user/gen-vdso
+[309/1023] Compiling C object libhwcore.a.p/hw_core_bus.c.o
+[310/1023] Compiling C object libhwcore.a.p/hw_core_gpio.c.o
+[311/1023] Compiling C object libhwcore.a.p/hw_core_qdev-properties.c.o
+[312/1023] Compiling C object libhwcore.a.p/hw_core_qdev.c.o
+[313/1023] Compiling C object libhwcore.a.p/hw_core_resetcontainer.c.o
+[314/1023] Compiling C object libhwcore.a.p/hw_core_resettable.c.o
+[315/1023] Compiling C object libhwcore.a.p/hw_core_vmstate-if.c.o
+[316/1023] Compiling C object libhwcore.a.p/hw_core_irq.c.o
+[317/1023] Compiling C object libhwcore.a.p/hw_core_clock.c.o
+[318/1023] Compiling C object libhwcore.a.p/hw_core_qdev-clock.c.o
+[319/1023] Compiling C object libuser.a.p/semihosting_user.c.o
+[320/1023] Compiling C object libuser.a.p/semihosting_guestfd.c.o
+[321/1023] Compiling C object libuser.a.p/accel_accel-user.c.o
+[322/1023] Compiling C++ object contrib/plugins/libcpp.so.p/cpp.cpp.o
+[323/1023] Linking target contrib/plugins/libcpp.so
+[324/1023] Compiling C object libuser.a.p/accel_tcg_cpu-exec-common.c.o
+[325/1023] Compiling C object libuser.a.p/accel_tcg_cpu-exec.c.o
+[326/1023] Compiling C object libuser.a.p/accel_tcg_tcg-runtime.c.o
+[327/1023] Compiling C object libuser.a.p/accel_tcg_tb-maint.c.o
+[328/1023] Compiling C object libuser.a.p/accel_tcg_tcg-all.c.o
+[329/1023] Compiling C object libuser.a.p/accel_tcg_tcg-stats.c.o
+[330/1023] Compiling C object libuser.a.p/accel_tcg_translate-all.c.o
+[331/1023] Compiling C object libuser.a.p/accel_tcg_translator.c.o
+[332/1023] Compiling C object libuser.a.p/accel_tcg_tcg-runtime-gvec.c.o
+[333/1023] Compiling C object libuser.a.p/accel_tcg_plugin-gen.c.o
+[334/1023] Compiling C object libuser.a.p/accel_tcg_user-exec-stub.c.o
+[335/1023] Compiling C object libuser.a.p/accel_tcg_user-exec.c.o
+[336/1023] Compiling C object libuser.a.p/tcg_optimize.c.o
+[337/1023] Compiling C object libuser.a.p/tcg_region.c.o
+[338/1023] Compiling C object libuser.a.p/tcg_tcg-common.c.o
+[339/1023] Compiling C object libuser.a.p/tcg_tcg-op.c.o
+[340/1023] Compiling C object libuser.a.p/tcg_tcg.c.o
+[341/1023] Compiling C object libuser.a.p/tcg_tcg-op-ldst.c.o
+[342/1023] Compiling C object libuser.a.p/tcg_tcg-op-vec.c.o
+[343/1023] Compiling C object libuser.a.p/tcg_perf.c.o
+[344/1023] Compiling C object libuser.a.p/plugins_user.c.o
+[345/1023] Compiling C object libuser.a.p/plugins_api-user.c.o
+[346/1023] Compiling C object libuser.a.p/plugins_api.c.o
+[347/1023] Compiling C object libuser.a.p/tcg_tcg-op-gvec.c.o
+[348/1023] Compiling C object libuser.a.p/hw_core_cpu-user.c.o
+[349/1023] Compiling C object libuser.a.p/hw_core_qdev-user.c.o
+[350/1023] Compiling C object libuser.a.p/plugins_core.c.o
+[351/1023] Compiling C object libuser.a.p/gdbstub_syscalls.c.o
+[352/1023] Compiling C object libuser.a.p/gdbstub_gdbstub.c.o
+[353/1023] Compiling C object libuser.a.p/cpu-target.c.o
+[354/1023] Compiling C object libuser.a.p/gdbstub_user.c.o
+[355/1023] Compiling C object libuser.a.p/common-user_mmap-min-addr.c.o
+[356/1023] Compiling C object libuser.a.p/common-user_safe-syscall.S.o
+[357/1023] Compiling C object libuser.a.p/common-user_safe-syscall-error.c.o
+[358/1023] Compiling C object libuser.a.p/common-user_probe-guest-base.c.o
+[359/1023] Compiling C object libcommon.a.p/meson-generated_.._gdbstub_gdbstub-xml.c.o
+[360/1023] Compiling C object libuser.a.p/common-user_selfmap.c.o
+[361/1023] Compiling C object libcommon.a.p/accel_accel-common.c.o
+[362/1023] Compiling C object libcommon.a.p/disas_riscv-xthead.c.o
+[363/1023] Compiling C object libcommon.a.p/disas_riscv-xventana.c.o
+[364/1023] Compiling C object libcommon.a.p/disas_riscv-xlrbr.c.o
+[365/1023] Compiling C object libcommon.a.p/disas_capstone.c.o
+[366/1023] Compiling C object libcommon.a.p/disas_disas-host.c.o
+[367/1023] Compiling C object libcommon.a.p/disas_disas-target.c.o
+[368/1023] Compiling C object libcommon.a.p/disas_objdump.c.o
+[369/1023] Compiling C object libcommon.a.p/disas_riscv.c.o
+[370/1023] Compiling C object libcommon.a.p/disas_disas-common.c.o
+[371/1023] Compiling C object libcommon.a.p/plugins_loader.c.o
+[372/1023] Compiling C object libcommon.a.p/hw_core_cpu-common.c.o
+[373/1023] Compiling C object libcommon.a.p/hw_core_machine-smp.c.o
+[374/1023] Compiling C object libcommon.a.p/cpu-common.c.o
+[375/1023] Compiling C object libcommon.a.p/page-vary-common.c.o
+[376/1023] Compiling C object libcommon.a.p/target-info.c.o
+[377/1023] Generating 'libqemu-riscv64-linux-user.a.p/decode-insn32.c.inc'
+[378/1023] Generating 'libqemu-riscv64-linux-user.a.p/vdso-64.c.inc'
+[379/1023] Compiling C object libqemu-riscv64-linux-user.a.p/linux-user_riscv_cpu_loop.c.o
+[380/1023] Compiling C object libqemu-riscv64-linux-user.a.p/linux-user_riscv_elfload.c.o
+[381/1023] Compiling C object libqemu-riscv64-linux-user.a.p/linux-user_riscv_signal.c.o
+[382/1023] Compiling C object libqemu-riscv64-linux-user.a.p/target-info-stub.c.o
+[383/1023] Compiling C object libqemu-riscv64-linux-user.a.p/target_riscv_common-semi-target.c.o
+[384/1023] Compiling C object libqemu-riscv64-linux-user.a.p/target_riscv_cpu.c.o
+[385/1023] Compiling C object libqemu-riscv64-linux-user.a.p/target_riscv_gdbstub.c.o
+[386/1023] Compiling C object libqemu-riscv64-linux-user.a.p/target_riscv_tcg_bitmanip_helper.c.o
+[387/1023] Compiling C object libqemu-riscv64-linux-user.a.p/target_riscv_tcg_cpu_helper.c.o
+[388/1023] Compiling C object libqemu-riscv64-linux-user.a.p/target_riscv_tcg_csr.c.o
+[389/1023] Compiling C object libqemu-riscv64-linux-user.a.p/target_riscv_tcg_crypto_helper.c.o
+[390/1023] Compiling C object libqemu-riscv64-linux-user.a.p/target_riscv_tcg_fpu_helper.c.o
+[391/1023] Compiling C object libqemu-riscv64-linux-user.a.p/target_riscv_tcg_m128_helper.c.o
+[392/1023] Compiling C object libcommon.a.p/fpu_softfloat.c.o
+[393/1023] Compiling C object libqemu-riscv64-linux-user.a.p/target_riscv_tcg_op_helper.c.o
+[394/1023] Compiling C object libqemu-riscv64-linux-user.a.p/target_riscv_tcg_tcg-cpu.c.o
+[395/1023] Compiling C object libqemu-riscv64-linux-user.a.p/target_riscv_tcg_vcrypto_helper.c.o
+[396/1023] Compiling C object libqemu-riscv64-linux-user.a.p/target_riscv_tcg_translate.c.o
+[397/1023] Compiling C object libqemu-riscv64-linux-user.a.p/target_riscv_tcg_vector_internals.c.o
+[398/1023] Compiling C object libqemu-riscv64-linux-user.a.p/target_riscv_tcg_zce_helper.c.o
+[399/1023] Compiling C object libqemu-riscv64-linux-user.a.p/semihosting_syscalls.c.o
+[400/1023] Compiling C object libqemu-riscv64-linux-user.a.p/semihosting_arm-compat-semi.c.o
+[401/1023] Compiling C object libqemu-riscv64-linux-user.a.p/gdbstub_user-target.c.o
+[402/1023] Compiling C object libqemu-riscv64-linux-user.a.p/linux-user_elfload.c.o
+[403/1023] Compiling C object libqemu-riscv64-linux-user.a.p/linux-user_exit.c.o
+[404/1023] Compiling C object libqemu-riscv64-linux-user.a.p/linux-user_fd-trans.c.o
+[405/1023] Compiling C object libqemu-riscv64-linux-user.a.p/linux-user_linuxload.c.o
+[406/1023] Compiling C object libqemu-riscv64-linux-user.a.p/linux-user_main.c.o
+[407/1023] Compiling C object libqemu-riscv64-linux-user.a.p/linux-user_mmap.c.o
+[408/1023] Compiling C object libqemu-riscv64-linux-user.a.p/linux-user_signal.c.o
+[409/1023] Compiling C object libqemu-riscv64-linux-user.a.p/target_riscv_tcg_vector_helper.c.o
+[410/1023] Compiling C object libqemu-riscv64-linux-user.a.p/linux-user_strace.c.o
+[411/1023] Compiling C object libqemu-riscv64-linux-user.a.p/linux-user_thunk.c.o
+[412/1023] Compiling C object libqemu-riscv64-linux-user.a.p/linux-user_uaccess.c.o
+[413/1023] Compiling C object libqemu-riscv64-linux-user.a.p/linux-user_uname.c.o
+[414/1023] Compiling C object libqemu-riscv64-linux-user.a.p/linux-user_semihost.c.o
+[415/1023] Compiling C object libqemu-riscv64-linux-user.a.p/linux-user_plugin-api.c.o
+[416/1023] Compiling C object tests/bench/qht-bench.p/qht-bench.c.o
+[417/1023] Linking target tests/bench/qht-bench
+[418/1023] Compiling C object tests/bench/qtree-bench.p/qtree-bench.c.o
+[419/1023] Linking target tests/bench/qtree-bench
+[420/1023] Generating tests/include/QAPI test (include) with a custom command
+[421/1023] Compiling C object tests/libtestqapi.a.p/meson-generated_.._qapi-builtin-types.c.o
+[422/1023] Compiling C object tests/libtestqapi.a.p/meson-generated_.._qapi-builtin-visit.c.o
+[423/1023] Compiling C object tests/libtestqapi.a.p/meson-generated_.._test-qapi-commands-sub-sub-module.c.o
+[424/1023] Compiling C object tests/libtestqapi.a.p/meson-generated_.._test-qapi-commands.c.o
+[425/1023] Compiling C object tests/libtestqapi.a.p/meson-generated_.._test-qapi-emit-events.c.o
+[426/1023] Compiling C object tests/libtestqapi.a.p/meson-generated_.._test-qapi-events-sub-sub-module.c.o
+[427/1023] Compiling C object tests/libtestqapi.a.p/meson-generated_.._test-qapi-events.c.o
+[428/1023] Compiling C object tests/libtestqapi.a.p/meson-generated_.._test-qapi-features.c.o
+[429/1023] Compiling C object tests/libtestqapi.a.p/meson-generated_.._test-qapi-init-commands.c.o
+[430/1023] Compiling C object tests/libtestqapi.a.p/meson-generated_.._test-qapi-introspect.c.o
+[431/1023] Compiling C object libqemu-riscv64-linux-user.a.p/linux-user_syscall.c.o
+[432/1023] Compiling C object tests/libtestqapi.a.p/meson-generated_.._test-qapi-types-sub-sub-module.c.o
+[433/1023] Linking target qemu-riscv64
+[434/1023] Compiling C object tests/libtestqapi.a.p/meson-generated_.._test-qapi-types.c.o
+[435/1023] Compiling C object tests/libtestqapi.a.p/meson-generated_.._test-qapi-visit-sub-sub-module.c.o
+[436/1023] Compiling C object tests/libtestqapi.a.p/meson-generated_.._include_test-qapi-commands-sub-module.c.o
+[437/1023] Compiling C object tests/libtestqapi.a.p/meson-generated_.._include_test-qapi-events-sub-module.c.o
+[438/1023] Compiling C object tests/libtestqapi.a.p/meson-generated_.._include_test-qapi-types-sub-module.c.o
+[439/1023] Compiling C object tests/libtestqapi.a.p/meson-generated_.._include_test-qapi-visit-sub-module.c.o
+[440/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_eq128.c.o
+[441/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_le128.c.o
+[442/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_lt128.c.o
+[443/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_shortShiftLeft128.c.o
+[444/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_shortShiftRight128.c.o
+[445/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_shortShiftRightJam64.c.o
+[446/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_shortShiftRightJam64Extra.c.o
+[447/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_shortShiftRightJam128.c.o
+[448/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_shortShiftRightJam128Extra.c.o
+[449/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_shiftRightJam32.c.o
+[450/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_shiftRightJam64.c.o
+[451/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_shiftRightJam64Extra.c.o
+[452/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_shiftRightJam128.c.o
+[453/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_shiftRightJam128Extra.c.o
+[454/1023] Compiling C object tests/libtestqapi.a.p/meson-generated_.._test-qapi-visit.c.o
+[455/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_shiftRightJam256M.c.o
+[456/1023] Linking static target tests/libtestqapi.a
+[457/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_countLeadingZeros8.c.o
+[458/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_countLeadingZeros16.c.o
+[459/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_countLeadingZeros32.c.o
+[460/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_countLeadingZeros64.c.o
+[461/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_add128.c.o
+[462/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_sub128.c.o
+[463/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_add256M.c.o
+[464/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_mul64ByShifted32To128.c.o
+[465/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_sub256M.c.o
+[466/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_mul128By32.c.o
+[467/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_mul64To128.c.o
+[468/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_mul128To256M.c.o
+[469/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_approxRecip_1Ks.c.o
+[470/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_approxRecipSqrt_1Ks.c.o
+[471/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_approxRecip32_1.c.o
+[472/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_approxRecipSqrt32_1.c.o
+[473/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_roundToUI32.c.o
+[474/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_roundToUI64.c.o
+[475/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_roundToI32.c.o
+[476/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_roundToI64.c.o
+[477/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_normSubnormalF16Sig.c.o
+[478/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_normRoundPackToF16.c.o
+[479/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_roundPackToF16.c.o
+[480/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_addMagsF16.c.o
+[481/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_subMagsF16.c.o
+[482/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_normSubnormalF32Sig.c.o
+[483/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_roundPackToF32.c.o
+[484/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_mulAddF16.c.o
+[485/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_normRoundPackToF32.c.o
+[486/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_addMagsF32.c.o
+[487/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_subMagsF32.c.o
+[488/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_normSubnormalF64Sig.c.o
+[489/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_mulAddF32.c.o
+[490/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_roundPackToF64.c.o
+[491/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_normRoundPackToF64.c.o
+[492/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_addMagsF64.c.o
+[493/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_subMagsF64.c.o
+[494/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_normSubnormalExtF80Sig.c.o
+[495/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_mulAddF64.c.o
+[496/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_normRoundPackToExtF80.c.o
+[497/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_roundPackToExtF80.c.o
+[498/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_addMagsExtF80.c.o
+[499/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_subMagsExtF80.c.o
+[500/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_normSubnormalF128Sig.c.o
+[501/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_normRoundPackToF128.c.o
+[502/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_roundPackToF128.c.o
+[503/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_addMagsF128.c.o
+[504/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_subMagsF128.c.o
+[505/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_softfloat_state.c.o
+[506/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_ui32_to_f16.c.o
+[507/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_ui32_to_f32.c.o
+[508/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_mulAddF128.c.o
+[509/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_ui32_to_f64.c.o
+[510/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_ui32_to_extF80M.c.o
+[511/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_ui32_to_extF80.c.o
+[512/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_ui32_to_f128M.c.o
+[513/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_ui32_to_f128.c.o
+[514/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_ui64_to_f16.c.o
+[515/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_ui64_to_f32.c.o
+[516/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_ui64_to_f64.c.o
+[517/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_ui64_to_extF80.c.o
+[518/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_ui64_to_extF80M.c.o
+[519/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_ui64_to_f128.c.o
+[520/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_ui64_to_f128M.c.o
+[521/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_i32_to_f16.c.o
+[522/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_i32_to_f32.c.o
+[523/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_i32_to_f64.c.o
+[524/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_i32_to_extF80.c.o
+[525/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_i32_to_extF80M.c.o
+[526/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_i32_to_f128.c.o
+[527/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_i32_to_f128M.c.o
+[528/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_i64_to_f16.c.o
+[529/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_i64_to_f32.c.o
+[530/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_i64_to_f64.c.o
+[531/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_i64_to_extF80.c.o
+[532/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_i64_to_extF80M.c.o
+[533/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_i64_to_f128.c.o
+[534/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_i64_to_f128M.c.o
+[535/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f16_to_ui32.c.o
+[536/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f16_to_ui64.c.o
+[537/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f16_to_i32.c.o
+[538/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f16_to_i64.c.o
+[539/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f16_to_ui32_r_minMag.c.o
+[540/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f16_to_ui64_r_minMag.c.o
+[541/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f16_to_i32_r_minMag.c.o
+[542/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f16_to_i64_r_minMag.c.o
+[543/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f16_to_f32.c.o
+[544/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f16_to_f64.c.o
+[545/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f16_to_extF80M.c.o
+[546/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f16_to_extF80.c.o
+[547/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f16_to_f128M.c.o
+[548/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f16_to_f128.c.o
+[549/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f16_add.c.o
+[550/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f16_roundToInt.c.o
+[551/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f16_sub.c.o
+[552/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f16_mulAdd.c.o
+[553/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f16_mul.c.o
+[554/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f16_div.c.o
+[555/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f16_rem.c.o
+[556/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f16_sqrt.c.o
+[557/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f16_eq.c.o
+[558/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f16_le.c.o
+[559/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f16_lt.c.o
+[560/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f16_eq_signaling.c.o
+[561/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f16_le_quiet.c.o
+[562/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f16_lt_quiet.c.o
+[563/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f16_isSignalingNaN.c.o
+[564/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f32_to_ui32.c.o
+[565/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f32_to_ui64.c.o
+[566/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f32_to_i32.c.o
+[567/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f32_to_i64.c.o
+[568/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f32_to_ui32_r_minMag.c.o
+[569/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f32_to_ui64_r_minMag.c.o
+[570/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f32_to_i32_r_minMag.c.o
+[571/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f32_to_i64_r_minMag.c.o
+[572/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f32_to_f16.c.o
+[573/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f32_to_f64.c.o
+[574/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f32_to_extF80.c.o
+[575/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f32_to_extF80M.c.o
+[576/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f32_to_f128.c.o
+[577/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f32_to_f128M.c.o
+[578/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f32_add.c.o
+[579/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f32_roundToInt.c.o
+[580/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f32_sub.c.o
+[581/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f32_mulAdd.c.o
+[582/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f32_mul.c.o
+[583/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f32_div.c.o
+[584/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f32_rem.c.o
+[585/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f32_sqrt.c.o
+[586/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f32_eq.c.o
+[587/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f32_le.c.o
+[588/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f32_lt.c.o
+[589/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f32_eq_signaling.c.o
+[590/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f32_le_quiet.c.o
+[591/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f32_lt_quiet.c.o
+[592/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f32_isSignalingNaN.c.o
+[593/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f64_to_ui32.c.o
+[594/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f64_to_ui64.c.o
+[595/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f64_to_i32.c.o
+[596/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f64_to_ui32_r_minMag.c.o
+[597/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f64_to_i64.c.o
+[598/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f64_to_ui64_r_minMag.c.o
+[599/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f64_to_i32_r_minMag.c.o
+[600/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f64_to_f16.c.o
+[601/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f64_to_i64_r_minMag.c.o
+[602/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f64_to_extF80.c.o
+[603/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f64_to_f32.c.o
+[604/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f64_to_extF80M.c.o
+[605/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f64_to_f128.c.o
+[606/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f64_to_f128M.c.o
+[607/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f64_add.c.o
+[608/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f64_roundToInt.c.o
+[609/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f64_sub.c.o
+[610/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f64_mulAdd.c.o
+[611/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f64_mul.c.o
+[612/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f64_div.c.o
+[613/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f64_rem.c.o
+[614/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f64_sqrt.c.o
+[615/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f64_eq.c.o
+[616/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f64_le.c.o
+[617/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f64_lt.c.o
+[618/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f64_eq_signaling.c.o
+[619/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f64_le_quiet.c.o
+[620/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f64_lt_quiet.c.o
+[621/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f64_isSignalingNaN.c.o
+[622/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80_to_ui32.c.o
+[623/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80_to_ui64.c.o
+[624/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80_to_i32.c.o
+[625/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80_to_i64.c.o
+[626/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80_to_ui32_r_minMag.c.o
+[627/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80_to_ui64_r_minMag.c.o
+[628/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80_to_i32_r_minMag.c.o
+[629/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80_to_i64_r_minMag.c.o
+[630/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80_to_f16.c.o
+[631/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80_to_f32.c.o
+[632/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80_to_f64.c.o
+[633/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80_to_f128.c.o
+[634/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80_add.c.o
+[635/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80_roundToInt.c.o
+[636/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80_sub.c.o
+[637/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80_mul.c.o
+[638/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80_div.c.o
+[639/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80_rem.c.o
+[640/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80_sqrt.c.o
+[641/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80_eq.c.o
+[642/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80_le.c.o
+[643/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80_lt.c.o
+[644/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80_eq_signaling.c.o
+[645/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80_le_quiet.c.o
+[646/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80_isSignalingNaN.c.o
+[647/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80_lt_quiet.c.o
+[648/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80M_to_ui32.c.o
+[649/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80M_to_ui64.c.o
+[650/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80M_to_i32.c.o
+[651/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80M_to_i64.c.o
+[652/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80M_to_ui32_r_minMag.c.o
+[653/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80M_to_ui64_r_minMag.c.o
+[654/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80M_to_i32_r_minMag.c.o
+[655/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80M_to_i64_r_minMag.c.o
+[656/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80M_to_f16.c.o
+[657/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80M_to_f32.c.o
+[658/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80M_to_f64.c.o
+[659/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80M_to_f128M.c.o
+[660/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80M_roundToInt.c.o
+[661/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80M_add.c.o
+[662/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80M_sub.c.o
+[663/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80M_mul.c.o
+[664/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80M_div.c.o
+[665/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80M_rem.c.o
+[666/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80M_sqrt.c.o
+[667/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80M_eq.c.o
+[668/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80M_le.c.o
+[669/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80M_lt.c.o
+[670/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80M_le_quiet.c.o
+[671/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80M_eq_signaling.c.o
+[672/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80M_lt_quiet.c.o
+[673/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128_to_ui32.c.o
+[674/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128_to_i32.c.o
+[675/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128_to_ui64.c.o
+[676/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128_to_ui32_r_minMag.c.o
+[677/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128_to_i64.c.o
+[678/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128_to_ui64_r_minMag.c.o
+[679/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128_to_i32_r_minMag.c.o
+[680/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128_to_i64_r_minMag.c.o
+[681/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128_to_f16.c.o
+[682/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128_to_f32.c.o
+[683/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128_to_extF80.c.o
+[684/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128_to_f64.c.o
+[685/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128_add.c.o
+[686/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128_roundToInt.c.o
+[687/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128_sub.c.o
+[688/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128_mulAdd.c.o
+[689/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128_mul.c.o
+[690/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128_div.c.o
+[691/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128_rem.c.o
+[692/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128_eq.c.o
+[693/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128_sqrt.c.o
+[694/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128_le.c.o
+[695/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128_eq_signaling.c.o
+[696/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128_lt.c.o
+[697/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128_le_quiet.c.o
+[698/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128_lt_quiet.c.o
+[699/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128M_to_ui32.c.o
+[700/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128_isSignalingNaN.c.o
+[701/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128M_to_ui64.c.o
+[702/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128M_to_i32.c.o
+[703/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128M_to_i64.c.o
+[704/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128M_to_ui32_r_minMag.c.o
+[705/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128M_to_ui64_r_minMag.c.o
+[706/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128M_to_i32_r_minMag.c.o
+[707/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128M_to_i64_r_minMag.c.o
+[708/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128M_to_f16.c.o
+[709/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128M_to_f32.c.o
+[710/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128M_to_extF80M.c.o
+[711/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128M_to_f64.c.o
+[712/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128M_roundToInt.c.o
+[713/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128M_add.c.o
+[714/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128M_sub.c.o
+[715/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128M_mul.c.o
+[716/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128M_mulAdd.c.o
+[717/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128M_rem.c.o
+[718/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128M_div.c.o
+[719/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128M_sqrt.c.o
+[720/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128M_eq.c.o
+[721/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128M_le.c.o
+[722/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128M_lt.c.o
+[723/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128M_eq_signaling.c.o
+[724/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128M_le_quiet.c.o
+[725/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128M_lt_quiet.c.o
+[726/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_8086-SSE_softfloat_raiseFlags.c.o
+[727/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_8086-SSE_s_f16UIToCommonNaN.c.o
+[728/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_8086-SSE_s_commonNaNToF16UI.c.o
+[729/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_8086-SSE_s_propagateNaNF16UI.c.o
+[730/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_8086-SSE_s_f32UIToCommonNaN.c.o
+[731/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_8086-SSE_s_commonNaNToF32UI.c.o
+[732/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_8086-SSE_s_propagateNaNF32UI.c.o
+[733/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_8086-SSE_s_f64UIToCommonNaN.c.o
+[734/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_8086-SSE_s_commonNaNToF64UI.c.o
+[735/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_8086-SSE_s_propagateNaNF64UI.c.o
+[736/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_8086-SSE_extF80M_isSignalingNaN.c.o
+[737/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_8086-SSE_s_commonNaNToExtF80UI.c.o
+[738/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_8086-SSE_s_extF80UIToCommonNaN.c.o
+[739/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_8086-SSE_f128M_isSignalingNaN.c.o
+[740/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_8086-SSE_s_propagateNaNExtF80UI.c.o
+[741/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_8086-SSE_s_f128UIToCommonNaN.c.o
+[742/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_8086-SSE_s_commonNaNToF128UI.c.o
+[743/1023] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_8086-SSE_s_propagateNaNF128UI.c.o
+[744/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_uint128_inline.c.o
+[745/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_uint128.c.o
+[746/1023] Linking static target subprojects/berkeley-softfloat-3/libsoftfloat.a
+[747/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_functions_common.c.o
+[748/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_fail.c.o
+[749/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_functionInfos.c.o
+[750/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_standardFunctionInfos.c.o
+[751/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_genCases_common.c.o
+[752/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_random.c.o
+[753/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_genCases_ui32.c.o
+[754/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_genCases_ui64.c.o
+[755/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_genCases_i32.c.o
+[756/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_genCases_i64.c.o
+[757/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_genCases_f16.c.o
+[758/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_genCases_f32.c.o
+[759/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_genCases_f64.c.o
+[760/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_genCases_extF80.c.o
+[761/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_genCases_writeTestsTotal.c.o
+[762/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_verCases_inline.c.o
+[763/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_genCases_f128.c.o
+[764/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_verCases_writeFunctionName.c.o
+[765/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_verCases_common.c.o
+[766/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_readHex.c.o
+[767/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_writeHex.c.o
+[768/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_writeCase_a_ui32.c.o
+[769/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_writeCase_a_ui64.c.o
+[770/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_writeCase_a_f16.c.o
+[771/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_writeCase_ab_f16.c.o
+[772/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_writeCase_a_f32.c.o
+[773/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_writeCase_abc_f16.c.o
+[774/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_writeCase_ab_f32.c.o
+[775/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_writeCase_abc_f32.c.o
+[776/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_writeCase_a_f64.c.o
+[777/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_writeCase_ab_f64.c.o
+[778/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_writeCase_a_extF80M.c.o
+[779/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_writeCase_abc_f64.c.o
+[780/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_writeCase_a_f128M.c.o
+[781/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_writeCase_ab_extF80M.c.o
+[782/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_writeCase_abc_f128M.c.o
+[783/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_writeCase_ab_f128M.c.o
+[784/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_writeCase_z_bool.c.o
+[785/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_writeCase_z_ui32.c.o
+[786/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_writeCase_z_ui64.c.o
+[787/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_writeCase_z_f16.c.o
+[788/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_writeCase_z_f32.c.o
+[789/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_writeCase_z_f64.c.o
+[790/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_writeCase_z_extF80M.c.o
+[791/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_writeCase_z_f128M.c.o
+[792/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_testLoops_common.c.o
+[793/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_ui32_z_f16.c.o
+[794/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_ui32_z_f32.c.o
+[795/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_ui32_z_f64.c.o
+[796/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_ui32_z_extF80.c.o
+[797/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_ui32_z_f128.c.o
+[798/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_ui64_z_f16.c.o
+[799/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_ui64_z_f32.c.o
+[800/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_ui64_z_f64.c.o
+[801/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_ui64_z_extF80.c.o
+[802/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_ui64_z_f128.c.o
+[803/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_i32_z_f16.c.o
+[804/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_i32_z_f32.c.o
+[805/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_i32_z_f64.c.o
+[806/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_i32_z_extF80.c.o
+[807/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_i32_z_f128.c.o
+[808/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_i64_z_f16.c.o
+[809/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_i64_z_f32.c.o
+[810/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_i64_z_f64.c.o
+[811/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_i64_z_extF80.c.o
+[812/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_i64_z_f128.c.o
+[813/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f16_z_ui32_rx.c.o
+[814/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f16_z_ui64_rx.c.o
+[815/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f16_z_i32_rx.c.o
+[816/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f16_z_i64_rx.c.o
+[817/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f16_z_ui32_x.c.o
+[818/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f16_z_ui64_x.c.o
+[819/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f16_z_i32_x.c.o
+[820/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f16_z_i64_x.c.o
+[821/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f16_z_f32.c.o
+[822/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f16_z_f64.c.o
+[823/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f16_z_extF80.c.o
+[824/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f16_z_f128.c.o
+[825/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_az_f16.c.o
+[826/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_az_f16_rx.c.o
+[827/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_abz_f16.c.o
+[828/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_abcz_f16.c.o
+[829/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_ab_f16_z_bool.c.o
+[830/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f32_z_ui32_rx.c.o
+[831/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f32_z_ui64_rx.c.o
+[832/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f32_z_i32_rx.c.o
+[833/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f32_z_i64_rx.c.o
+[834/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f32_z_ui32_x.c.o
+[835/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f32_z_ui64_x.c.o
+[836/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f32_z_i32_x.c.o
+[837/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f32_z_i64_x.c.o
+[838/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f32_z_f16.c.o
+[839/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f32_z_f64.c.o
+[840/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f32_z_extF80.c.o
+[841/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f32_z_f128.c.o
+[842/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_az_f32.c.o
+[843/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_az_f32_rx.c.o
+[844/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_abz_f32.c.o
+[845/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_abcz_f32.c.o
+[846/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_ab_f32_z_bool.c.o
+[847/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f64_z_ui32_rx.c.o
+[848/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f64_z_ui64_rx.c.o
+[849/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f64_z_i32_rx.c.o
+[850/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f64_z_i64_rx.c.o
+[851/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f64_z_ui32_x.c.o
+[852/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f64_z_ui64_x.c.o
+[853/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f64_z_i32_x.c.o
+[854/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f64_z_i64_x.c.o
+[855/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f64_z_f16.c.o
+[856/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f64_z_f32.c.o
+[857/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f64_z_extF80.c.o
+[858/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f64_z_f128.c.o
+[859/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_az_f64.c.o
+[860/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_az_f64_rx.c.o
+[861/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_abz_f64.c.o
+[862/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_abcz_f64.c.o
+[863/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_ab_f64_z_bool.c.o
+[864/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_extF80_z_ui32_rx.c.o
+[865/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_extF80_z_ui64_rx.c.o
+[866/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_extF80_z_i32_rx.c.o
+[867/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_extF80_z_i64_rx.c.o
+[868/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_extF80_z_ui32_x.c.o
+[869/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_extF80_z_ui64_x.c.o
+[870/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_extF80_z_i32_x.c.o
+[871/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_extF80_z_i64_x.c.o
+[872/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_extF80_z_f16.c.o
+[873/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_extF80_z_f32.c.o
+[874/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_extF80_z_f64.c.o
+[875/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_extF80_z_f128.c.o
+[876/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_az_extF80.c.o
+[877/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_az_extF80_rx.c.o
+[878/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_abz_extF80.c.o
+[879/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_ab_extF80_z_bool.c.o
+[880/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f128_z_ui32_rx.c.o
+[881/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f128_z_ui64_rx.c.o
+[882/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f128_z_i32_rx.c.o
+[883/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f128_z_i64_rx.c.o
+[884/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f128_z_ui32_x.c.o
+[885/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f128_z_ui64_x.c.o
+[886/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f128_z_i32_x.c.o
+[887/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f128_z_i64_x.c.o
+[888/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f128_z_f16.c.o
+[889/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f128_z_f32.c.o
+[890/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f128_z_f64.c.o
+[891/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f128_z_extF80.c.o
+[892/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_az_f128.c.o
+[893/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_az_f128_rx.c.o
+[894/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_abz_f128.c.o
+[895/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_abcz_f128.c.o
+[896/1023] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_ab_f128_z_bool.c.o
+[897/1023] Linking static target subprojects/berkeley-testfloat-3/libtestfloat.a
+[898/1023] Compiling C object tests/fp/fp-test.p/fp-test.c.o
+[899/1023] Compiling C object subprojects/berkeley-testfloat-3/libslowfloat.a.p/source_slowfloat.c.o
+[900/1023] Linking static target subprojects/berkeley-testfloat-3/libslowfloat.a
+[901/1023] Compiling C object tests/fp/fp-bench.p/fp-bench.c.o
+[902/1023] Compiling C object tests/fp/fp-test.p/.._.._fpu_softfloat.c.o
+[903/1023] Linking target tests/fp/fp-test
+[904/1023] Compiling C object tests/fp/fp-test-log2.p/fp-test-log2.c.o
+[905/1023] Compiling C object tests/fp/fp-bench.p/.._.._fpu_softfloat.c.o
+[906/1023] Linking target tests/fp/fp-bench
+[907/1023] Compiling C object tests/tcg/plugins/libbb.so.p/bb.c.o
+[908/1023] Linking target tests/tcg/plugins/libbb.so
+[909/1023] Compiling C object tests/tcg/plugins/libdiscons.so.p/discons.c.o
+[910/1023] Linking target tests/tcg/plugins/libdiscons.so
+[911/1023] Compiling C object tests/tcg/plugins/libempty.so.p/empty.c.o
+[912/1023] Linking target tests/tcg/plugins/libempty.so
+[913/1023] Compiling C object tests/tcg/plugins/libinline.so.p/inline.c.o
+[914/1023] Linking target tests/tcg/plugins/libinline.so
+[915/1023] Compiling C object tests/tcg/plugins/libinsn.so.p/insn.c.o
+[916/1023] Linking target tests/tcg/plugins/libinsn.so
+[917/1023] Compiling C object tests/tcg/plugins/libmem.so.p/mem.c.o
+[918/1023] Linking target tests/tcg/plugins/libmem.so
+[919/1023] Compiling C object tests/tcg/plugins/libpatch.so.p/patch.c.o
+[920/1023] Linking target tests/tcg/plugins/libpatch.so
+[921/1023] Compiling C object tests/tcg/plugins/libregisters.so.p/registers.c.o
+[922/1023] Linking target tests/tcg/plugins/libregisters.so
+[923/1023] Compiling C object tests/tcg/plugins/libreset.so.p/reset.c.o
+[924/1023] Linking target tests/tcg/plugins/libreset.so
+[925/1023] Compiling C object tests/tcg/plugins/libsetpc.so.p/setpc.c.o
+[926/1023] Linking target tests/tcg/plugins/libsetpc.so
+[927/1023] Compiling C object tests/tcg/plugins/libsyscall.so.p/syscall.c.o
+[928/1023] Linking target tests/tcg/plugins/libsyscall.so
+[929/1023] Compiling C object tests/unit/check-block-qdict.p/check-block-qdict.c.o
+[930/1023] Linking target tests/unit/check-block-qdict
+[931/1023] Compiling C object tests/unit/check-qdict.p/check-qdict.c.o
+[932/1023] Linking target tests/unit/check-qdict
+[933/1023] Compiling C object tests/unit/check-qnum.p/check-qnum.c.o
+[934/1023] Linking target tests/unit/check-qnum
+[935/1023] Compiling C object tests/unit/check-qstring.p/check-qstring.c.o
+[936/1023] Linking target tests/unit/check-qstring
+[937/1023] Compiling C object tests/unit/check-qlist.p/check-qlist.c.o
+[938/1023] Linking target tests/unit/check-qlist
+[939/1023] Compiling C object tests/unit/check-qnull.p/check-qnull.c.o
+[940/1023] Linking target tests/unit/check-qnull
+[941/1023] Compiling C object tests/unit/check-qobject.p/check-qobject.c.o
+[942/1023] Linking target tests/unit/check-qobject
+[943/1023] Compiling C object tests/unit/check-qjson.p/check-qjson.c.o
+[944/1023] Linking target tests/unit/check-qjson
+[945/1023] Compiling C object tests/unit/check-json-parser.p/check-json-parser.c.o
+[946/1023] Linking target tests/unit/check-json-parser
+[947/1023] Compiling C object tests/unit/check-qlit.p/check-qlit.c.o
+[948/1023] Linking target tests/unit/check-qlit
+[949/1023] Compiling C object tests/fp/fp-test-log2.p/.._.._fpu_softfloat.c.o
+[950/1023] Linking target tests/fp/fp-test-log2
+[951/1023] Compiling C object tests/unit/test-error-report.p/test-error-report.c.o
+[952/1023] Linking target tests/unit/test-error-report
+[953/1023] Compiling C object tests/unit/test-clone-visitor.p/test-clone-visitor.c.o
+[954/1023] Linking target tests/unit/test-clone-visitor
+[955/1023] Compiling C object tests/unit/test-qobject-output-visitor.p/test-qobject-output-visitor.c.o
+[956/1023] Linking target tests/unit/test-qobject-output-visitor
+[957/1023] Compiling C object tests/unit/test-forward-visitor.p/test-forward-visitor.c.o
+[958/1023] Linking target tests/unit/test-forward-visitor
+[959/1023] Compiling C object tests/unit/test-qobject-input-visitor.p/test-qobject-input-visitor.c.o
+[960/1023] Linking target tests/unit/test-qobject-input-visitor
+[961/1023] Compiling C object tests/unit/test-string-input-visitor.p/test-string-input-visitor.c.o
+[962/1023] Linking target tests/unit/test-string-input-visitor
+[963/1023] Compiling C object tests/unit/test-string-output-visitor.p/test-string-output-visitor.c.o
+[964/1023] Linking target tests/unit/test-string-output-visitor
+[965/1023] Compiling C object tests/unit/test-bitmap.p/test-bitmap.c.o
+[966/1023] Compiling C object tests/unit/test-visitor-serialization.p/test-visitor-serialization.c.o
+[967/1023] Linking target tests/unit/test-bitmap
+[968/1023] Linking target tests/unit/test-visitor-serialization
+[969/1023] Compiling C object tests/unit/test-x86-topo.p/test-x86-topo.c.o
+[970/1023] Compiling C object tests/unit/test-resv-mem.p/test-resv-mem.c.o
+[971/1023] Linking target tests/unit/test-x86-topo
+[972/1023] Linking target tests/unit/test-resv-mem
+[973/1023] Compiling C object tests/unit/test-div128.p/test-div128.c.o
+[974/1023] Linking target tests/unit/test-div128
+[975/1023] Compiling C object tests/unit/test-shift128.p/test-shift128.c.o
+[976/1023] Linking target tests/unit/test-shift128
+[977/1023] Compiling C object tests/unit/test-mul64.p/test-mul64.c.o
+[978/1023] Linking target tests/unit/test-mul64
+[979/1023] Compiling C object tests/unit/test-int128.p/test-int128.c.o
+[980/1023] Linking target tests/unit/test-int128
+[981/1023] Compiling C object tests/unit/rcutorture.p/rcutorture.c.o
+[982/1023] Linking target tests/unit/rcutorture
+[983/1023] Compiling C object tests/unit/test-rcu-list.p/test-rcu-list.c.o
+[984/1023] Linking target tests/unit/test-rcu-list
+[985/1023] Compiling C object tests/unit/test-rcu-simpleq.p/test-rcu-simpleq.c.o
+[986/1023] Linking target tests/unit/test-rcu-simpleq
+[987/1023] Compiling C object tests/unit/test-cutils.p/test-cutils.c.o
+[988/1023] Compiling C object tests/unit/test-rcu-tailq.p/test-rcu-tailq.c.o
+[989/1023] Linking target tests/unit/test-cutils
+[990/1023] Linking target tests/unit/test-rcu-tailq
+[991/1023] Compiling C object tests/unit/test-rcu-slist.p/test-rcu-slist.c.o
+[992/1023] Linking target tests/unit/test-rcu-slist
+[993/1023] Compiling C object tests/unit/test-qdist.p/test-qdist.c.o
+[994/1023] Linking target tests/unit/test-qdist
+[995/1023] Compiling C object tests/unit/test-qht.p/test-qht.c.o
+[996/1023] Linking target tests/unit/test-qht
+[997/1023] Compiling C object tests/unit/test-qtree.p/test-qtree.c.o
+[998/1023] Linking target tests/unit/test-qtree
+[999/1023] Compiling C object tests/unit/test-bitops.p/test-bitops.c.o
+[1000/1023] Compiling C object tests/unit/test-bitcnt.p/test-bitcnt.c.o
+[1001/1023] Linking target tests/unit/test-bitops
+[1002/1023] Linking target tests/unit/test-bitcnt
+[1003/1023] Compiling C object tests/unit/test-qgraph.p/test-qgraph.c.o
+[1004/1023] Compiling C object tests/unit/check-qom-interface.p/check-qom-interface.c.o
+[1005/1023] Compiling C object tests/unit/test-qgraph.p/.._qtest_libqos_qgraph.c.o
+[1006/1023] Linking target tests/unit/check-qom-interface
+[1007/1023] Linking target tests/unit/test-qgraph
+[1008/1023] Compiling C object tests/unit/check-qom-proplist.p/check-qom-proplist.c.o
+[1009/1023] Linking target tests/unit/check-qom-proplist
+[1010/1023] Compiling C object tests/unit/test-qemu-opts.p/test-qemu-opts.c.o
+[1011/1023] Linking target tests/unit/test-qemu-opts
+[1012/1023] Compiling C object tests/unit/test-logging.p/test-logging.c.o
+[1013/1023] Linking target tests/unit/test-logging
+[1014/1023] Compiling C object tests/unit/test-keyval.p/test-keyval.c.o
+[1015/1023] Compiling C object tests/unit/test-qapi-util.p/test-qapi-util.c.o
+[1016/1023] Linking target tests/unit/test-keyval
+[1017/1023] Linking target tests/unit/test-qapi-util
+[1018/1023] Compiling C object tests/unit/test-interval-tree.p/test-interval-tree.c.o
+[1019/1023] Compiling C object tests/unit/test-fifo.p/test-fifo.c.o
+[1020/1023] Linking target tests/unit/test-interval-tree
+[1021/1023] Linking target tests/unit/test-fifo
+[1022/1023] Compiling C object tests/unit/test-envlist.p/test-envlist.c.o
+[1023/1023] Linking target tests/unit/test-envlist

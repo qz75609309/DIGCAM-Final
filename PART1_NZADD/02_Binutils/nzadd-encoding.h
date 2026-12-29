@@ -1,0 +1,7 @@
+#ifndef MATCH_NZADD
+#define MATCH_NZADD 0x100b
+#define MASK_NZADD 0xfe00707f
+#endif
+#ifdef DECLARE_INSN
+DECLARE_INSN(nzadd, MATCH_NZADD, MASK_NZADD)
+#endif

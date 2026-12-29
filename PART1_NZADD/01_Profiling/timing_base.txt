@@ -1,0 +1,25 @@
+Run 1
+
+real	0m0.099s
+user	0m0.093s
+sys	0m0.003s
+Run 2
+
+real	0m0.096s
+user	0m0.092s
+sys	0m0.002s
+Run 3
+
+real	0m0.097s
+user	0m0.092s
+sys	0m0.003s
+Run 4
+
+real	0m0.094s
+user	0m0.092s
+sys	0m0.002s
+Run 5
+
+real	0m0.094s
+user	0m0.093s
+sys	0m0.001s

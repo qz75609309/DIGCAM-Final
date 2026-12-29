@@ -1,0 +1,60 @@
+Flat profile:
+
+Each sample counts as 0.01 seconds.
+  %   cumulative   self              self     total           
+ time   seconds   seconds    calls  ms/call  ms/call  name    
+ 28.57      0.02     0.02   589824     0.00     0.00  Y
+ 14.29      0.03     0.01     8192     0.00     0.00  F
+ 14.29      0.04     0.01        1    10.00    10.00  CcdppCapture
+ 14.29      0.05     0.01        1    10.00    10.00  CntrlSendImage
+ 14.29      0.06     0.01                             __libc_strchr_ifunc
+ 14.29      0.07     0.01                             __printf_buffer_to_file_init
+  0.00      0.07     0.00    16384     0.00     0.00  C
+  0.00      0.07     0.00    16384     0.00     0.00  UatSend
+  0.00      0.07     0.00     8320     0.00     0.00  CcdPopPixel
+  0.00      0.07     0.00     8192     0.00     0.00  CcdppPopPixel
+  0.00      0.07     0.00     8192     0.00     0.00  CodecPopPixel
+  0.00      0.07     0.00     8192     0.00     0.00  CodecPushPixel
+  0.00      0.07     0.00      128     0.00     0.23  CodecDoFdct
+  0.00      0.07     0.00        1     0.00     0.00  CcdCapture
+  0.00      0.07     0.00        1     0.00     0.00  CcdInitialize
+  0.00      0.07     0.00        1     0.00     0.00  CcdppInitialize
+  0.00      0.07     0.00        1     0.00    10.00  CntrlCaputreImage
+  0.00      0.07     0.00        1     0.00    30.00  CntrlCompressImage
+  0.00      0.07     0.00        1     0.00     0.00  CntrlInitialize
+  0.00      0.07     0.00        1     0.00     0.00  CodecInitialize
+  0.00      0.07     0.00        1     0.00     0.00  UatInitialize
+  0.00      0.07     0.00        1     0.00    50.00  main
+
+ %         the percentage of the total running time of the
+time       program used by this function.
+
+cumulative a running sum of the number of seconds accounted
+ seconds   for by this function and those listed above it.
+
+ self      the number of seconds accounted for by this
+seconds    function alone.  This is the major sort for this
+           listing.
+
+calls      the number of times this function was invoked, if
+           this function is profiled, else blank.
+
+ self      the average number of milliseconds spent in this
+ms/call    function per call, if this function is profiled,
+	   else blank.
+
+ total     the average number of milliseconds spent in this
+ms/call    function and its descendents per call, if this
+	   function is profiled, else blank.
+
+name       the name of the function.  This is the minor sort
+           for this listing. The index shows the location of
+	   the function in the gprof listing. If the index is
+	   in parenthesis it shows where it would appear in
+	   the gprof listing if it were to be printed.
+
+Copyright (C) 2012-2026 Free Software Foundation, Inc.
+
+Copying and distribution of this file, with or without modification,
+are permitted in any medium without royalty provided the copyright
+notice and this notice are preserved.
