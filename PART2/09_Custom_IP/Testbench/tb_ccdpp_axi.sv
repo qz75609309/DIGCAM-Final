@@ -1,0 +1,203 @@
+`timescale 1ns/1ps
+module tb_ccdpp_axi;
+    reg clk = 0;
+    always #5 clk = ~clk;
+    reg rstn=0;
+    reg [3:0] awaddr=0, araddr=0;
+    reg awvalid=0, wvalid=0, bready=0, arvalid=0, rready=0;
+    reg [31:0] wdata=0;
+    wire awready,wready,bvalid,arready,rvalid;
+    wire [1:0] bresp,rresp;
+    wire [31:0] rdata;
+
+    CCDPP_v1_0 dut (
+        .s00_axi_aclk(clk), .s00_axi_aresetn(rstn),
+        .s00_axi_awaddr(awaddr), .s00_axi_awprot(3'b000),
+        .s00_axi_awvalid(awvalid), .s00_axi_awready(awready),
+        .s00_axi_wdata(wdata), .s00_axi_wstrb(4'b1111),
+        .s00_axi_wvalid(wvalid), .s00_axi_wready(wready),
+        .s00_axi_bresp(bresp), .s00_axi_bvalid(bvalid), .s00_axi_bready(bready),
+        .s00_axi_araddr(araddr), .s00_axi_arprot(3'b000),
+        .s00_axi_arvalid(arvalid), .s00_axi_arready(arready),
+        .s00_axi_rdata(rdata), .s00_axi_rresp(rresp),
+        .s00_axi_rvalid(rvalid), .s00_axi_rready(rready)
+    );
+
+    localparam [3:0] CONTROL=4'h0, STATUS=4'h4, DATA_IN=4'h8, DATA_OUT=4'hc;
+
+    // Address and data arrive independently, exercising AXI-Lite handshakes.
+    task automatic axi_write(input [3:0] addr, input [31:0] data);
+        begin
+            @(negedge clk); awaddr=addr; awvalid=1;
+            @(posedge clk); while (awready !== 1'b1) @(posedge clk);
+            @(negedge clk); awvalid=0; wdata=data; wvalid=1;
+            @(posedge clk); while (wready !== 1'b1) @(posedge clk);
+            @(negedge clk); wvalid=0; bready=1;
+            @(posedge clk); while (bvalid !== 1'b1) @(posedge clk);
+            if (bresp !== 2'b00) $fatal(1,"AXI write response error addr=%h",addr);
+            @(negedge clk); bready=0;
+        end
+    endtask
+
+    task automatic axi_read(input [3:0] addr, output reg [31:0] data);
+        begin
+            @(negedge clk); araddr=addr; arvalid=1;
+            @(posedge clk); while (arready !== 1'b1) @(posedge clk);
+            @(negedge clk); arvalid=0; rready=1;
+            @(posedge clk); while (rvalid !== 1'b1) @(posedge clk);
+            if (rresp !== 2'b00) $fatal(1,"AXI read response error addr=%h",addr);
+            data=rdata;
+            @(negedge clk); rready=0;
+        end
+    endtask
+
+    reg [1039:0] image_rows [0:63];
+    reg [31:0] status,data;
+    reg [7:0] raw,expected;
+    integer row,col,index,polls,pixel,b1,b2,bias,corrected,input_count,output_count;
+    integer edge_count;
+
+    function automatic [7:0] sample(input integer r, input integer c);
+        begin
+            if (r < 64)
+                sample=image_rows[r][1039-8*c -: 8];
+            else if (c < 128)
+                sample=(c*37+r*13)&255;
+            else begin
+                case (r)
+                    64: sample=(c==128)?8'hfb:8'h00; // -5,0: negative odd sum
+                    65: sample=8'h80;               // -128,-128
+                    66: sample=8'h7f;               // 127,127
+                    67: sample=(c==128)?8'h80:8'h7f; // -128,127
+                    default: sample=0;
+                endcase
+            end
+        end
+    endfunction
+
+    initial begin
+        // Teacher SYSLEVEL image.txt, 64 rows of 130 signed bytes.
+        image_rows[0] = 1040'h565cc1fb9e13a9d12def368e8ec49694ccd9a443f87341e65b21726379c838a1cc6d32b73cc4f4d9607c250276475a6022abb483e98a3a446c72f67563a4d14d5fe52f913f0749826d364d89e10236a3d2306b8d3b3f19af14bb4fc84d44de5d895deee29ef460a5cfb5e67dc60de23653ff01bae6aa96ffcd95b6b32cc018a90f04;
+        image_rows[1] = 1040'ha90152a3f119fc9028361e8016f01eb2ae61e2e3690d0d99628ffb3035087da89746532cb4b66d614c0be1738baaabe0abdb26014ab04d5d8bb3b0acef5237acf00a99a662559abf885407fef83b71202f7fab1ef2c1047a6a78444cfd60670feda51b2bb1cefa41166a8739157be90c71a669501817ab883535af28170985690b01;
+        image_rows[2] = 1040'hd2d15bf706812da45a3c9a438b3aaca757b1748aba1f2642e858f5260952afbdb6b217ab3615065a771e3f6bce4415da6e57bef3a9d674f8e8f3508e6a62e5eabee49ebf0196d7e5d8f9bdca2bc0e598a65cae2aef4757aea613de1921319e4fe381a60ee09dda9d73e4cb381a475539f6d6fd06050907bd1cce59a0a55612410200;
+        image_rows[3] = 1040'he96d4bc046d940f6218e12719c1357de615f62b4bd7c403e78fb706b7a1a64571eb6ba9853f1394977a38cd7f281c18d940e80dfaf440a79f301f8070c32afc1fdc1a4bd393e54f3854f000f8fd82bf94dead524176c7499838ab5c102e0f6f53e6482c73017890d046be6b2ac728f3b45cbd9192c4c74b4de6f2133937c330c0605;
+        image_rows[4] = 1040'hcb4e71d5d2b0aacfb55880a7e26b328b0658263d03e3be87b2f3f85f5c1bc7d9f8ea33cf25f23152e69842ce1fa1ceffd2773e96183edaaae09b67e06a3d7f598133ae5e7bec50ccf00c2c3f3cf5d001b510aab0acdeeab125c11a58558978d2dec11ad9cbb6bf164d4b7653327ef06829b9a4e2b7d9a774f7fe471e14176d1d0904;
+        image_rows[5] = 1040'haf980e68370772ed5662f956e60da40b63853048c7cacfea288aa0ff1312f20ba6f43c1a6e77da8906c288946ac79f9e1ff01143048b241df5f5f05823889af835444de41e3ffbb9bcced84f356f910a107c50e115906f2fe4b7fe3c5657f58996e138defe374e13b2dbe1a1fedcf3e76f80e53cb2b028b82f26c0c263587c570f0d;
+        image_rows[6] = 1040'hf620c6364b311f439aa17de73dcd7254c96b93c4c7500c9d2e010262a7fbac607ec12f1469a93c5efc666a67e7545351f48671a3c38fb5714212eb4eed0bd0f2cadbefaa21153f83ff097d34681449ce5ea40225950d61fdf20ed7f3c721a631d085c0cfeb0b620a9aa36f2739a58d24fedf0023b4624996360b7d2aadd365740709;
+        image_rows[7] = 1040'h595c3f24dc4cc64af717d29e55aacd4d22759a25a396082294ca16ba4513ece7722894f8e5a07b17cdddaa99dbb9c30820f2bcf0a9555e6bd6ab7b6e7e67f2d1c40c631fb55fb022a9503a2c56a8d726b3729559922a31fffba6548748c792aa05df233185e05e834349faf1fecf02c091ce9bfa966d78f4b993199ddc8cc68b0006;
+        image_rows[8] = 1040'h4dc68b7b7d52539f617e0b873cef74dd4869ed772c63ca484148710d848d39b35976018905a7922ae86db5287dc913771140cf9f4563e4a045203fa2c5c69b64bfd91e62ed9ab7c307543508bc6726757115753dbb0ec1709cbc7ea4804fcd65f6871a5d2e437a4235ccc182f2e166afde8116ab857b1892c0b6666bae40878d0808;
+        image_rows[9] = 1040'h2ed2bfba937deb6d93eb164f89fcd01cea3e9cc2a2de27a5304e47b182b5ba23901a9a16bb4fa1d0e39d21c94934c17f2950f8fb152b492013a543ba75b436427a8cb571a88dce8be7f00b675d3027400b38903d2b51a0c146c999731863640b238108e21411ec37d83bcc417dc77bf8c94f5da29b29a21e041142f32398bb180c0f;
+        image_rows[10] = 1040'h8d80b6b3706cefd65b6e61d2343e9aed57401d8ac7d182d636544e2eb5ff93513a65464ad5c1631ab108c228ccacb6687531694d8970f96f6cad52fbc859c9dd07a77dae91d06c5ec52656a1b9d9551ab08b38495e94a234dd15e6d76dbf9f4bee5f11b81d3042fb91dfd716735daf5b00674057bfd6b47e80a6c29b1bc74cf40a09;
+        image_rows[11] = 1040'hbc3ff1791e480b4dfc5f73d0fc825cdd3b4e23cc67a54f769e1e4b0a082fe592351c8442369e2b867d5331c975e8bd06e006030ff3ff409f323875200b55e53c34264f25c454eba313ca25e251e31bf8e758d73791e74c3737c211a18ebddebc7136cab8ffc341bd749dc6b1c8ce6ecc091b16dc77b26a5763949625c7c0c82a0a0c;
+        image_rows[12] = 1040'h6c951f4126ea5aa38dd012ffad9afc283a96dfbb931870857d44f0b59b9e86c6ae525d2991437cb4f2d568ced17a7a56b9fd0057bf90156d3d9640f44e30cef50888efd17be092a96d590093d1833a7e0ba812e0e5d80a254fb2efd6daf8348bf1d00f91dcd9555a75f414a7a6cff477a9314daefe0808842b3236b2360d715e0d0f;
+        image_rows[13] = 1040'hf4c1ac467b9e823fdb624875601a0b2fea170238c56249ad4be15c893b4653f1d6bbe23fbe4d0ed08d1baf8d373ea9392076e980fb9920ba68ba41834c1cbcfbedd477dcd5408f40632ad22e30bbfae92721aaf761fe29f3c496e0125ab7947672666235784e7e2793e8aa72036a77d537703eb7af6bdcee97cc2f501fef54fa0307;
+        image_rows[14] = 1040'h9c625f50521d57ac2f6f6822989788bb9dd79eb7b0451ab52753529d731fa3531d7a431d85bae6cf583f17bcd4c5525bbe6fe4bb1e8e83a7c035ac996a7dbf5fdd97da8d8d9578a81ef8c80fa4f8cea89a963b4e9e620cfdf20ce3b9b1ab2842d3cfde79e248459079b334f380c933f928665a49a85aec0db4f1b1d8c04316570703;
+        image_rows[15] = 1040'h06b9fd6a86de60881241e0ceb9a662f5f983b30c5b2ffefccdcb0edcc2f344f40a24569272eacd901ad13ba098083e5dd0d5371191bcca45ef6d140d6370ae11a392655a400db5e1047a0ad70976b5b49816ae01c70b0ee5cf934a7031262fa987dca1582a9f13948814c40b4249be13081e8e743374c3f22617279b646cbfd50f06;
+        image_rows[16] = 1040'h832668f6ddc15f78e2d47dd85292d8c650020f50e084abd12428349a56ad1561835a306d0c80407ddccaf17c694ac0e56c4292f75fb51598b9adda09eb4a2e4d188dbc5997e9e3fc2a84d68cfa51785459cef4c0359c1f445dc38d1077c27475bc584314781300cc439c6560ffc0b8ea903d6e035d517eae8a028508f12e9db00b0e;
+        image_rows[17] = 1040'hfdf6a5184fc5a0a9d4516daf398088273619cdecebadb502fa4852a663d60b112256160f89c0b9425db63f35b2edbb2386597e841f1a595c242892417dc0a730ea8cc50f6495050137e86b6cdb0a9fcb951b6833d1cceca63c01a919a34531468ef1a7329a1bfd7c9a3eea6b6caeacb59bb8820fb99be778782b8e458d3e20eb0b03;
+        image_rows[18] = 1040'hb78ee22a194dbe11b44a1db15c7ad088c5328f60c16c12fc3addf482eeb746a6ec3df59ad00adcb8c020a7ec25b36de229b20bf3f41941cfa5f88ee91042cba63d5589459b4c2a8c0707c13680f6a91ea5a8e62bf6173efac6b0154c01230c35a2ef5800f2ace2e481162368e4dcbc95322dd6e03ffe3fd5961b408337f43faa0a0b;
+        image_rows[19] = 1040'h19a54cc03b1825648559cafdde9ec85795eb48657eb80d53c7652b4c9e5d8c0a840c22216d81ec0a9fe1aaf147925f3fda2389e631fc226e63ca55c260a700ba510cec67b176ce2129d9fb502fc8eefd5e617a1792f9ce85ca8b2cf0bde0684c387d222a3d50c2bfdc1937b2cf996ea9d77c9292d90609b1b67f296ced5ebdd80d07;
+        image_rows[20] = 1040'h3b024b66c1fd6f78d3af5e5cd65bff4c4aed3c7bca08de7ec4cf287cf7763614b0871210c3f39ace4adf14691f2b8daa1ac1f5b10aa3fa6174b2a78f0e3ebbeaf850caa7bfb915f412da29194131396d7aa73affc19ac300b2aba1f1f9473c918df7ac83af6799c1a438d5c33485bb6ee13545bee705ef32f6534efab1ab6ee10a0c;
+        image_rows[21] = 1040'heefb8815dc0e789051c0ef3ecb84c8044d4573fc38cfb842e6012e810ab3783bca6745db98b2057cd4676b762288a6ac8bec5e9755b06f10a15e67e0c9dec0097720dcd18485c4929611a0437751f4c5350c9feefeac9455b86a55e2623b33132d7d460f58602d6ccf1585bf82b82ae785fd3018eb9c9ea9627cef9d8da249f30b08;
+        image_rows[22] = 1040'h7badcd1ab7a0b7cb1300fb94c0aab216062fd55706a4d7ed2f2b02e97c3f958572c2998cdbc8878c42209abd2da6f4af1c4a72b544de4f140ba27aea4290b6df2468768d117a76b00935180cea72832168807c8fd0ee024a7c1bab7d147fc13e89b51bf6d04fbb8d61582c586ea898c3e3ebaabd216e29e679af4f7969a2edfa070c;
+        image_rows[23] = 1040'h409e92df917e42a18e7a33df69ed85a1b416b0f5fa40fb741db6ba9272694aa89d5eccc22dd8a329f649afae30f846bb5372f51aafb1fa83ce0d7fe789e6977eeb0df990c8f57e061c9e5aaf243c1d523daa67777f906df418562f3968c6765be1838fe19b2dc851b850ae787d10027c2c957fa2a2364edfb46744204963e0580806;
+        image_rows[24] = 1040'h074dddd77c22833721a374ccef52d70bb53551fa925c5b1b34346315cd8da526d86cc64b9091342c2bc63fc9daecf6e580c6c2353483c447770cee333412e3037cd68ee2fdb58307467a185ebc6242fb59ee2f3e2a6ba7c5864223160fffa90769226df4bba8289ee85736e48ccc7124b845cf6e6d2ebd6dd96d3814536cb00b0805;
+        image_rows[25] = 1040'h9cd7c181dccc8af5d1b243423d381563da1cf5e3bc16e8246788fb71afe600c552e608575566a3ec2121d9dc5d10e7e089a0b9a15e982a01e7c7fd265e719a4ac77688444d46acd45f8846b28983a7541253b2825acc189af02c52a375835d1333e1385e7b441d45c23f81dc796acc57af8cd89c68892a89ba0cf2ffacf4c3b60100;
+        image_rows[26] = 1040'h11bf97376ed7819f8371e69ccf8197a4220940a8d7647ec1d454bc9d42ccd1a70b7d5af71622d7ff448b86f1286a02f289df9b0098c472a3f1b95c5552ed72b11db27a5d8ebef9b8bb4013424faa28cf05382f6ae542d009414544f56db2ebf64074b1414e432021e1aa4467bbd842928d2ab6bd3674cf4bbb122c5409b173cd0303;
+        image_rows[27] = 1040'hb679cd488593aedfd137e58e87931acee7d102f3a8c25836cc4a9f83438f980241df84675f6519f9738a45632e2ba43c7a7fc25791c510cadcb0a6c09193bdfe0a4bea36e6ef1b0ee03952ee72b1238c289eed38c4addae7155e97009731d3e8ca94794f528aac37d21b85c8887e8ed6a707fc2e77d1afa32e2beadb8cc2d2d8080c;
+        image_rows[28] = 1040'ha748db8dc38c0008568aa9e9de32b19167d1e48a8717dfef17e9a89eb1e60b1fedbaba51592622d93cca0e4b0ab8fd15a6b8432f5a5be08395c1231c692afd10c23e262d661bf166b021eefb0c80436a307dca181f87eabeddfd3594f1bcc53f9f6a577ae28423862a278152daa13b697eb7b29ecfb3b3796734175f43b31c830308;
+        image_rows[29] = 1040'h858fc47972112275ffa76c359ee908fd341861f7f58baafd00d45529b9b5501de8c5051195e00fa1a052bb5323c245e987dfce6b67cc1ff2284c1f3553ac15d4b8739c6644ca6a449dacbf1282cdae11e34a0e27c1153ea9c71e9beea440c0942ef1838f37a8aaf62c0c708c73e1bb0f80b21942bc3d7ebc15a2bf6e634accf50e07;
+        image_rows[30] = 1040'hb0a42751484e87cbc5d7aed7e379976ee6d60e1d58c14b3183cb49a2af8fe9bf1bbcca9dbce6e640b80ceb869fe85fd76efa718d44519f22e11e0c1fe2f99ebfbef1da657e557fc43e44e3c767f50f43a9c59c63b9044bcecf7f6699ddcdd9ef8f590e8105338bae52954d71b236e10d8e5047793073868c46070ee917a2d0a80901;
+        image_rows[31] = 1040'h1ec8ca174356ea18e15cfa440d8b16b42aa7213489b53dccbce6090fbd419d26c312459bde15ffe55761b4b7c9153907fec404e08aa0ade728682baed712cabab338ed559442881467575b274f04ee627aa8500fc3a68e700b48f415567405e3a8113bdf9d367ebdca17652cd6af2ede562c7e586a1ed87f1c5edddd73bf48b7060a;
+        image_rows[32] = 1040'ha7cf3248d9f837784b5d956ef1914a280555b960822c12815e9f6449894f7e3da8be89d191dd66538454c79a2f940e725f9de8c5858fa789eef1636dc1c3d041b745dc289d840f7f8aa8a18bdfff5ae401c82da4d8bf934f066ca780e72b05584cfa62a5f604ead4d3f15d98faeae756666dc25675d68caa1ea868dcf59fd75a0009;
+        image_rows[33] = 1040'h53a19377b02bd7c63119776d6c9f0426dd3251eb4c73ae3ddfd9e037fd20e751e8746ef4175c10c157674fa0a1985489b89167158a812dc342cea30b2f81dd2357757d92d93ef47806d97a9a3e18ce308bcaad6efead14d2cb13343225563884dafcb86bada9fb8577c8f075fbf7e9b18c361c0c60ceda02b1018cc69876710c070d;
+        image_rows[34] = 1040'h19954c769f7ee08ba848910e1ea6f42bac0868bcf8eb2cefa3de3eb90052f9fe96296c7c56fc7b7a9b2ab734e5a5fc04557bcf50e62574367091d1f85df005282840c79399977feec1352542b647db170e7b4b611c47c12decf9080bff7d0539c6f01494dfe8243f117f930f0824c9bccf2196c811eb4c2d0f2c9bc95f902f89060d;
+        image_rows[35] = 1040'h0b57a185a2c38422b97354d4fe4c9285675c3ea84c8dd043430af5c3bd6f097e64b3570731d512344f4711efb31e4dbf77f61b15f9a52857b6a738ace6439d8cd78079060acab2ce0e63b80d1e8af9e77c6d1fcc8bce0f7eae77a1e5e35e1f941d977e1a64fc5d09ad9ec1c679e98d153099c3633a607cd1e252a804ea1784ae0300;
+        image_rows[36] = 1040'hdfda77c30bfbe4d0a4b2fb9303614a537f733fb169680a11c4a335c7c7f2fe0113e07b76b4bd6bd2d869dddf50e38272ca94d11ccb5bdf8c6e58fac5de780b0493c3a86d4f67fb7bd68255256fb390cf1d5f28f69dc2179a1ebc7369c257c9b0d71b3701d5114aa416979dbe56e92c41f06a7c99d5b56c134b67d80c6ba9f1de0800;
+        image_rows[37] = 1040'h5e8a3dd312240f3feb01fe9c0fa1bb4e055d6c4c95d06ff15f06d0853c668a89575e80c40ad33a1179465fe6f0c6f5a3fc995a9f4aa8fff241aeea02611ee9cf59d896feea8a0ea77ee670dd8789170197a596c643747602b75cb13a18e1eceb9d4d77986b20059733392a9b8cc1980010da19d8390b4ab9f8691c4319840a730608;
+        image_rows[38] = 1040'h1aaa436e957ace968536b746f2379e90daefe246f4af3c2c24361de1bd00c78e784b2c4c37e9895578c7c1f19a407a1dd321f8fbec7bbcfdc12cdad07a2a1e098995dd90627a9bcffc6761990bb2dadbfa883205a9b7ae35ea3b0a28bc8a96e0449e0e148fc63c5b092c4f17bb25f822473a483aa4fa4c2c987c64c2f9b6676c0d0f;
+        image_rows[39] = 1040'h77b03665a452972f434223300b49b451f37255dbcd39c307a074aa47c9049b51d13bcfef0c0b9d88f5f3bb6d4ba937e3e98633f469b463f4771946d5f501262ad38dd1fcaadf144f1d01fa72f098c909e44db7db58f66f5b9f8746f822ba3c23357fb524b825f39c744459d8327161db9b9f5929d256e054d29622478888d5550006;
+        image_rows[40] = 1040'hf2ff6d353387b19550384a8af872c6569077102dadf7c71e525c5fc2e9d6f9a101240168cc288ccc57286e3b86e41e47d55b49d2cf5c36f84dcedfc06fbfcb825a2dad15b696bdc0e541d8dc024a594ca06eb59d3e9bd8fc8c3541db6028de6175b1a795e8ebfd49721bc0c766bc313c68488ce7f2cb63018728bc6ab328e9180608;
+        image_rows[41] = 1040'h293f5b3e023f784e5c51a8515df0a7810608e20691dfb54187c661d9a47fcf896a6c07a6867c6d72e5d4c023953fd2b15c560762196f8f16dd466252c76dff0da273e33d40d5ca1f94a8a74991026470c52c59f9b3888d41f343aeab0abad06d0aace819e82406eda02355db0a10d35678dfcfe11703265802143cfb263fbb3f070f;
+        image_rows[42] = 1040'h0e5437419b7441a0c2f0b64298fbb0ca6234feb7d3f44311055cd2d3381c46174c04e302ff4caf74e5a24f6f2bf7a2420a081e7d0caded9301e5c64fbf9d8bf79b42a642aa0c23fab7078c6f03e187a1bf76312c481c38f227adba8ac758df6bf32637d6164ed3873039251b9953983f7896ee9c01d75c8570cd665cc8e67ac80306;
+        image_rows[43] = 1040'h4e99b8a9f975474ed34a65e30c732d800da6ac7791a4d45e829e3cdf95689d41a3600bb4cc1cf55f4cd5de2b1b95d84c4722c49410a84a76c72899db66a3dea7ef05860884d332854a937dc1fdfe6f1252e6bfc610e8cb2eecd1587227d00913e860a03e5af2f6d6845dba3feb05ebeae8cd16a4c9bc4f9ea971f13b0f47149c0707;
+        image_rows[44] = 1040'hd1ec84d2386bb20a0c3b1b0344ecc0ac41c8737dcedeb6e1dbd05661f85cc69593ab3ccaf05c8d72ec4ec74f7130925db7c946833f06ccf88fc83576ad6a1a205c14b93318c1cb6ed21026416bce16b8f13f7b259b2ea18f84bbe2dc2adefdc0a5bd3364a6b226d53519703229dd059466c149bbd96eef7d344097ee68cf254e0a00;
+        image_rows[45] = 1040'he2b5934755808e01de7aa57716c990e9e89ef3de6d9a15f18b015f574ca19532ff7fd79810465560a66fd5b20030e54d9025de96d3bf9f64f66f068c29912d2ec11a69bc0f0002ce026cb1a87ea0dd8779a995aedac44c321190568874f725cb60dd42cd0b850ce329c6336f45f2f22ddb810e3d387f92f412bb4761e6abf4a00b0f;
+        image_rows[46] = 1040'h59e2baaeec3753d851210efd9ad8ef05425da7cbea403348d03135841347153ca812d6521a62b8f703d4929a4e20ec8e2924de7dcbafab90ea0e1b5af9579b88257716490dfb917d43a188a0859d0a73baac956faed9b2ea8d114f062067df5cc827326c3e9c14c207a0a8e7b8e8810dee0b84790b5680afb052895ffe1118110404;
+        image_rows[47] = 1040'he39224dc7b1d48e9aa485f978ab4bd5b647259be4d364ce9813d0beb7eff64ccdf943952fde6fd94469af2435bbe1eb2ec3212a952d759eef07ac18f497d4cf0e049f397d3761fb935b6e8832e850b29d392abafc6ebcf798deb9693b1e33ac09d8acb443324a6702e73baf13a6179d8d46a9f68e1caa5a20f6a0291ef8a27540101;
+        image_rows[48] = 1040'h38ef57488ad1e9aadf24b7a963d7a490646cdbcbd48130ce7f1f3ac90bc42b0db331753cc2f41e32d0b4ddb5bf3efcdf7353ed46532ea8f083d6caf9de286d00b4a3c75547f185e40538e5de8625952c44b44d941cc02da7874ed77197984bdeb2db85ed11dfd796f64a067cafa426514e29350c255179cc021f99892f2c7d80090d;
+        image_rows[49] = 1040'he55b17d8ca231a8178e534d367260a48dc0766f843366de1499a9dfcbbbd880021f852f31861ea7473740aca1082f0ab7adcd9cc43be402c1dfcda20bd6e501d6f1cba477828debc2f7e2ca0d93d77e847e374e6313bf3984f06deaf3b6af560091d46eda3516df2e55d906f7b3018987c752f5fc585fdbd1610a1c3ee8af063090a;
+        image_rows[50] = 1040'heffe4fb311accb692f4ead324b5450e9044db875d733aa731a728da5b8bdff1cad9036263f831bf90154261c87b2fb98e9c9c0e2f991448642d6d093c706cac977bc0f83720f0c65fd9ba1c5464bb5d9d7ec97a5da711ba111056f2d93d5c1b5469a92a220e9d6061c39d306fdb7b605c5ccf495f369661e7e19234a94c41b360d0c;
+        image_rows[51] = 1040'h775ac2a7b233564775b6278e3673ac82908bbc135f528228a2c3446910a7d3cd7683cfe2d645a3de40ad3a686e7c8426215eac053e97154ba66f195ed85e805148f6c0317c93fa14ebc4afdd957745d061e63cd939442f9ae6278b39abb312e6a38a0d2edb7653022ed2fd85e3bce69807fce4258ab2c72e1ac21493c2fe80a60e07;
+        image_rows[52] = 1040'h2e702b45a8c0c1b09ef890a46095cb781b826738d61dfa182a055498c3a8da779a8fa558ef665d3508cdd486aae165305a880a2f53803f02462599d9d304247fca227f08210cb83ab39ee8bbbe938dff19d0aaee376fa057df8cc918a8d1d80936c3f3ac35ca8c961902039a92c3fcbacff080ce7a01d5f06ed21cad3929afed0a06;
+        image_rows[53] = 1040'h389d25b89021b0905d7c1e88693bf681c226145096a46b8fcbf17f236001a08b8632e7ee7cb4f0e12eb85bfc8c5a031baa4efc739b4c4e5b0d3b72d6a3208fe215c473830927538eaea742351dee71556f9f2b829cbf8ece1ae4095b301f99a71eaac291ed504f2d169fc84cd4cfb6c94970999452d6a47f2a433dcbc0d937700803;
+        image_rows[54] = 1040'hcc2fe20a5c579cfbe85a6ad64b0e701a3dc37468070875b1063c0923e1d67ad389749f2af4a57a11987596daa8bc1df41025ba4d310034855bc7c5d70e713ec7f07adc8a8dade739d0b60fb4446a86570ad4dc5e98fe9d173685abcd38da5b6ffa575102a0081ccc8a35903b98b2e59a22e69372b49ceac08c8c73dcd4a70a23000b;
+        image_rows[55] = 1040'hb769a44e4f21bc0ace481c2a711551749562ff7052d858f5d6dc5d71813cd7fac5971217ba905f4d82b2476c62218f979c05ef140db590d88aa649cffa1199ef326562fb94726a166552920ef115d3655f34fc1e54b22d4d4911115bacfadd1cb9ab0c92151fd77d2efe75aa544a16f796c6a0285d24266bcaf52daccf509d990000;
+        image_rows[56] = 1040'h877375ee9c9a959167d6c5175065f99351c86265754cc52c145a9c6bcf7eedfc4c38ec37b18552e1e12b7bd579c7417488979acd1007f38b3ffc49a26ce30cb7d378b3530f551ec65b41aedb88352540bc2d3db3efb40aec252c104d6be0234a93ca0199ae24af194db0968276c75dd06622846f0c6ac426408128c5c68dea8d0a07;
+        image_rows[57] = 1040'h0e618609bfb12e106c213a95a1fbfe0ea55a5d43d8120692c96173011957a10812048e1b056677f96610ceb6a99afc89dacbda55fe88eff82b796a566880de2445dabf7439119f03bea827442d84d72b5a1b7dbaee5e754c8767a4a390e135b2e03a112a148a1fc6ab404056e692088c5da13c88616e0e24138019ff48511e4b0603;
+        image_rows[58] = 1040'h7b564ca76fda66310f038b9b06431bb60fd80d903319091ec18447a910872af9f6119b4307d625d28d65d4774beacdb1f0c2ac9b5bc3a098934848c084ff4a087a71b8345e54227cb29279ff4d18aaead55ff567ffba11478865006ff249b202ff8f5b52edea948676a3330a8464e9bab7c5a0cd9797928298f1288dd2fe983e030c;
+        image_rows[59] = 1040'h3c752c32b348d0b1b8716a68c4798d0d66a59bef5da2bb0579f29bb63615ea65147692c2b71bb8d2c20b75ba737d504ffdc5825da8fee8baaa77c608c3de404d992d9834d857281f08b11df32c21f8a31f08c578adef172673f3ca8e77f177538571b61e4f5216b0423adcac29ba7d208343dbd8a3cc42628c3f21df8aa7878f0005;
+        image_rows[60] = 1040'h631953677b9d287e287ba1a2d6e0e1503e15c3ed5f86ae324093345768186f0119bd1beb4efe73567af9cc31fcfaf10763c643ab67aa8fa5a241ae5a1108defd4da3e23888ebda9949bee2bee7866c3fc5855d5e52e6e96fbd832f077b7692e77a61dda6217c15200e621ba18e9b09d0dae8485c175173680aefeeb79e794596090f;
+        image_rows[61] = 1040'h458c11c9dcc2417db033ea537f931b893c00af05e569011f26c1712baee29ac853424feae7585aa7d7cbf3c4895f00fe719f1119f84a19a90c7deda285a47da03e21d4f6eeb9d078cac2a008dc0d01e1209337a562e1cc27d9440af883b439b23e809807aabe1c88c06fea35317495c8803416c0dd098f2fc66ebf435ee944950407;
+        image_rows[62] = 1040'h9233d23eb56ff22bc964416d344cc8d9a9842097dd5a0a51059cd01b16e15e20bb941e1115c4964d34aec3cf580532dae707e3662c40dd48d41b9023282ded110b404610b121e62d24296f72778bf690c763de4bf57977a824d856d8f21372e279510312041c192491eefd2f0a764a5241aeca20af9d11cbececda13ec2924eb0102;
+        image_rows[63] = 1040'h0bf0844f6789731525dd885e68794f015ebdd344e209256dd5ab8d093b8592fd1881ab5008b5c1b6a0556adb865ce77451f8d90621b9c673fe784e49f0082cc9e19eeeb935ff74e9256e2885de5402205eac397b0833c8180c53a78279cac55a1e1ec82024c083c66c013af4a8b8971b3aae6a3bcfd02373b913104d102655c60806;
+        input_count=0; output_count=0; edge_count=0;
+        repeat (8) @(negedge clk);
+        rstn=1;
+        axi_write(CONTROL,32'h2);
+        for (row=0;row<68;row=row+1) begin
+            axi_read(STATUS,status);
+            if (status !== 32'h4)
+                $fatal(1,"Unexpected start-of-row status row=%0d status=%h",row,status);
+            for (col=0;col<130;col=col+1) begin
+                raw=sample(row,col);
+                axi_write(DATA_IN,{24'b0,raw});
+                if(row<64) input_count=input_count+1;
+            end
+            axi_read(STATUS,status);
+            if (status !== 32'h0)
+                $fatal(1,"Row length/status mismatch row=%0d status=%h (expected 0)",row,status);
+            axi_write(CONTROL,32'h1);
+            polls=0;
+            axi_read(STATUS,status);
+            while (status[1] !== 1'b1) begin
+                if (status[3] !== 1'b0 || polls>=256)
+                    $fatal(1,"Processing error/timeout row=%0d status=%h",row,status);
+                polls=polls+1;
+                axi_read(STATUS,status);
+            end
+            if (status !== 32'h2)
+                $fatal(1,"Unexpected output status row=%0d status=%h",row,status);
+
+            // Signed 8-bit inputs, integer sum and C-style truncation toward zero.
+            raw=sample(row,128); b1=$signed(raw);
+            raw=sample(row,129); b2=$signed(raw);
+            bias=(b1+b2)/2;
+            for (col=0;col<128;col=col+1) begin
+                raw=sample(row,col); pixel=$signed(raw);
+                corrected=pixel-bias;
+                expected=corrected[7:0]; // 8-bit wrap, matching target signed char
+                axi_read(DATA_OUT,data);
+                if (data !== {24'b0,expected})
+                    $fatal(1,"CCDPP mismatch row=%0d col=%0d pixel=%0d bias=%0d expected=%0d actual=%0d (raw=%h)",row,col,pixel,bias,$signed(expected),$signed(data[7:0]),data);
+                if (row<64) output_count=output_count+1;
+                else edge_count=edge_count+1;
+            end
+            axi_read(STATUS,status);
+            if (status !== 32'h4)
+                $fatal(1,"End-of-row status error row=%0d status=%h",row,status);
+        end
+        if (input_count != 8320 || output_count != 8192 || edge_count != 512)
+            $fatal(1,"Unexpected count");
+        $display("Teacher image input bytes: %0d",input_count);
+        $display("Teacher image matched bytes: %0d",output_count);
+        $display("Signed edge-case matched bytes: %0d",edge_count);
+        $display("CCDPP_AXI_TEST_PASS");
+        $finish;
+    end
+
+    initial begin
+        #10000000;
+        $fatal(1,"Global simulation timeout");
+    end
+endmodule

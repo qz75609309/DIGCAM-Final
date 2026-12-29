@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="ASCII"?>
+<sdkproject:SdkProject xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:sdkproject="http://www.xilinx.com/sdkproject" name="DIGCAM_Impl3" location="D:/HWSWdesign/lab5/VitisIDE/DIGCAM_Impl3" platform="D:/HWSWdesign/lab5/VitisIDE/system_wrapper_CCDPP_1/export/system_wrapper_CCDPP_1/system_wrapper_CCDPP_1.xpfm" platformUID="xilinx:pynq-z2::0.0(custom)" systemProject="DIGCAM_Impl3_system" sysConfig="system_wrapper_CCDPP_1" runtime="cpp" cpu="standalone_ps7_cortexa9_0" cpuInstance="ps7_cortexa9_0" os="standalone" mssSignature="d68c24384a1180083a4f5277f54e97ce">
+  <configuration name="Debug" id="xilinx.gnu.armv7.exe.debug.1558355738" dirty="true">
+    <configBuildOptions xsi:type="sdkproject:SdkOptions"/>
+    <lastBuildOptions xsi:type="sdkproject:SdkOptions"/>
+  </configuration>
+  <configuration name="Release" id="xilinx.gnu.armv7.exe.release.1350809104" dirty="true">
+    <configBuildOptions xsi:type="sdkproject:SdkOptions"/>
+  </configuration>
+  <template appTemplateName="empty_application"/>
+</sdkproject:SdkProject>
